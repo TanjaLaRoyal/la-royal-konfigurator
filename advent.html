@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funkel Adventskalender · La Royal Lanzarote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+
+  :root {
+    --grund:   #FFFFFF;
+    --schwarz: #191919;
+    --leise:   #6E7681;
+    --nacht:   #0C1730;
+    --nacht-2: #1A2A56;
+    --gold:    #E6C573;
+    --gold-2:  #B48A32;
+    --creme:   #FBF5E6;
+    --rot:     #8A1A29;
+    --tanne:   #11472F;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--grund);
+    color: var(--schwarz);
+    font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .huelle { max-width: 780px; margin: 0 auto; padding: 22px 12px 48px; }
+
+  .kopf { text-align: center; line-height: 1.1; margin-bottom: 18px; }
+  .kopf .name { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 26px; }
+  .kopf .ort  { font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: var(--leise); margin-top: 6px; }
+
+  /* ---------- Der Kalender: Adventsnacht über Lanzarote ---------- */
+
+  .kalender {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    color: #fff;
+    background:
+      radial-gradient(1.2px 1.2px at 12% 9%,  #fff 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 31% 5%,  #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 58% 11%, #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 86% 17%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 6% 33%,  #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 95% 44%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 3% 62%,  #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 97% 71%, #fff 50%, transparent 51%),
+      radial-gradient(120% 70% at 50% 0%, var(--nacht-2) 0%, var(--nacht) 62%, #070E1F 100%);
+    box-shadow: 0 30px 60px -34px rgba(12, 23, 48, .8);
+  }
+
+  #glitzer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+
+  .lichter { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
+  .lichter .schnur { fill: none; stroke: #05080F; stroke-width: 1.2; }
+  .lichter circle { animation: blinken 3.2s ease-in-out infinite; }
+  .lichter circle:nth-of-type(3n)   { animation-delay: -1.1s; }
+  .lichter circle:nth-of-type(3n+1) { animation-delay: -2.2s; }
+  @keyframes blinken { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  .mond {
+    position: absolute; top: 58px; right: 26px; width: 34px; height: 34px; border-radius: 50%;
+    box-shadow: inset -9px 4px 0 0 #F5E7B8; opacity: .9; z-index: 1;
+    filter: drop-shadow(0 0 10px rgba(245, 231, 184, .55));
+  }
+
+  .titel { position: relative; z-index: 2; text-align: center; padding: 6px 20px 0; }
+  .titel .klein { font-size: 10px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); }
+  h1 {
+    font-family: "Playfair Display", Georgia, serif; font-weight: 500;
+    font-size: clamp(30px, 8.4vw, 46px); line-height: 1.12; margin: 8px 0 8px;
+    color: var(--gold);
+    background: linear-gradient(180deg, #FBE9B4 0%, var(--gold) 45%, var(--gold-2) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    text-wrap: balance;
+  }
+  .titel .unter { font-size: 14px; color: rgba(255,255,255,.82); max-width: 40ch; margin: 0 auto; text-wrap: pretty; }
+  .titel .stern { color: var(--gold); letter-spacing: .6em; font-size: 12px; margin-top: 10px; padding-left: .6em; }
+
+  .hinweis {
+    position: relative; z-index: 2;
+    min-height: 44px; display: grid; align-items: center; justify-items: center;
+    margin: 8px 16px 6px; text-align: center; font-size: 14px; font-weight: 500; color: #FBE9B4;
+  }
+
+  /* ---------- Die 24 Türchen ---------- */
+
+  .rahmen { container-type: inline-size; position: relative; z-index: 2; margin: 0 12px; }
+  .gitter {
+    --lücke: 8px; --spalten: 4;
+    display: grid;
+    grid-template-columns: repeat(var(--spalten), 1fr);
+    grid-auto-rows: 78px;
+    grid-auto-rows: calc((100cqw - (var(--spalten) - 1) * var(--lücke)) / var(--spalten));
+    grid-auto-flow: dense;
+    gap: var(--lücke);
+    list-style: none; padding: 0; margin: 0;
+  }
+  @media (min-width: 640px) { .gitter { --lücke: 10px; --spalten: 8; } }
+  .gitter li { min-width: 0; }
+  .gitter li.breit { grid-column: span 2; }
+  .gitter li.hoch  { grid-row: span 2; }
+  .gitter li.gross { grid-column: span 2; grid-row: span 2; }
+
+  .tuer {
+    position: relative; display: block; width: 100%; height: 100%;
+    padding: 0; border: 0; border-radius: 7px; background: #060B18;
+    font: inherit; color: inherit; cursor: pointer;
+    perspective: 620px; perspective-origin: left center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tuer:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .tuer .innen {
+    position: absolute; inset: 0; border-radius: 7px; overflow: hidden;
+    display: grid; place-items: center;
+    box-shadow: inset 0 0 0 1px rgba(230,197,115,.7), inset 0 0 18px rgba(0,0,0,.25);
+  }
+  .tuer .innen img { width: min(72%, 110px); height: min(72%, 110px); object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.25)); }
+  .tuer .innen .punkt { width: 48%; aspect-ratio: 1; border-radius: 50%; box-shadow: inset -6px -8px 14px rgba(0,0,0,.2), inset 5px 6px 10px rgba(255,255,255,.6); }
+  .tuer .innen .zahl-klein {
+    position: absolute; right: 6px; bottom: 4px;
+    font-family: "Playfair Display", Georgia, serif; font-size: 12px; font-weight: 600; color: rgba(25,25,25,.6);
+  }
+
+  .tuer .blatt {
+    position: absolute; inset: 0; border-radius: 7px;
+    display: grid; place-items: center;
+    transform-origin: left center;
+    transition: transform 1s cubic-bezier(.3,.7,.2,1), box-shadow 1s;
+    font-family: "Playfair Display", Georgia, serif; font-weight: 500;
+    font-size: clamp(24px, 7.4vw, 36px);
+    color: var(--gold);
+    text-shadow: 0 1px 0 rgba(0,0,0,.35);
+    background: var(--tuerfarbe, var(--rot));
+    box-shadow:
+      inset 0 0 0 1px rgba(230,197,115,.95),
+      inset 0 0 0 5px var(--tuerfarbe, var(--rot)),
+      inset 0 0 0 6px rgba(230,197,115,.5),
+      0 6px 14px -8px rgba(0,0,0,.8);
+  }
+  .tuer .blatt::before {                 /* kleiner Stern über der Zahl */
+    content: "✦"; position: absolute; top: 9%; left: 0; right: 0; text-align: center;
+    font-size: 10px; color: var(--gold); opacity: .85; font-family: "Montserrat", sans-serif;
+  }
+  .tuer .blatt::after {                  /* Türknauf */
+    content: ""; position: absolute; right: 11%; top: 50%;
+    width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFF3C9, var(--gold-2));
+  }
+  .gitter li.gross .blatt { font-size: clamp(46px, 15vw, 72px); }
+  .gitter li.gross .blatt::before { content: "✦ ✦ ✦"; font-size: 12px; letter-spacing: .3em; }
+  .gitter li.breit .blatt, .gitter li.hoch .blatt { font-size: clamp(30px, 9.4vw, 46px); }
+
+  .tuer.f0 { --tuerfarbe: var(--rot); }
+  .tuer.f1 { --tuerfarbe: var(--tanne); }
+  .tuer.f2 { --tuerfarbe: #13224A; }
+  .tuer.f3 { --tuerfarbe: #F3E7CB; }
+  .tuer.f3 .blatt { color: var(--rot); text-shadow: none; }
+  .tuer.f3 .blatt::before { color: var(--gold-2); }
+
+  .tuer.zu { cursor: default; }
+
+  .tuer.heute .blatt {
+    box-shadow:
+      inset 0 0 0 1px #FFF3C9,
+      inset 0 0 0 5px var(--tuerfarbe, var(--rot)),
+      inset 0 0 0 6px rgba(230,197,115,.7),
+      0 0 0 2px var(--gold), 0 0 26px 4px rgba(230,197,115,.75);
+  }
+  .tuer.heute .schleife {
+    position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%);
+    font-family: "Montserrat", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--nacht); background: var(--gold); padding: 2px 8px 2px 10px; border-radius: 20px; text-shadow: none; white-space: nowrap;
+  }
+  .tuer.offen .schleife { display: none; }
+
+  .tuer.offen .blatt { transform: rotateY(-76deg); box-shadow: inset 0 0 0 1px rgba(230,197,115,.95), 12px 0 16px -8px rgba(0,0,0,.6); }
+  .tuer.gewaehlt .innen { box-shadow: inset 0 0 0 2px #FFF3C9, 0 0 20px 2px rgba(230,197,115,.6); }
+
+  .tuer.wackelt .blatt { animation: wackeln .5s; }
+  @keyframes wackeln {
+    0%, 100% { transform: rotateY(0); }
+    30% { transform: rotateY(-11deg); }
+    60% { transform: rotateY(-3deg); }
+    80% { transform: rotateY(-7deg); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tuer.heute:not(.offen) .blatt { animation: locken 2.8s ease-in-out infinite; }
+    @keyframes locken {
+      0%, 68%, 100% { transform: rotateY(0); }
+      82% { transform: rotateY(-14deg); }
+    }
+    .tuer.offen .innen img { animation: funkeln 3.4s ease-in-out infinite; }
+    @keyframes funkeln {
+      0%, 100% { filter: drop-shadow(0 6px 8px rgba(0,0,0,.25)) brightness(1); }
+      50% { filter: drop-shadow(0 6px 8px rgba(0,0,0,.25)) brightness(1.14); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tuer .blatt { transition: none; }
+    .tuer.wackelt .blatt, .lichter circle { animation: none; }
+  }
+
+  /* Funken beim Öffnen */
+  .funke {
+    position: absolute; z-index: 4; width: 12px; height: 12px; pointer-events: none;
+    background: var(--gold);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: funke 1.3s ease-out forwards;
+  }
+  @keyframes funke {
+    0%   { transform: translate(-50%, -50%) scale(.2); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--gr)) rotate(120deg); opacity: 0; }
+  }
+
+  .lichtstern { position: absolute; z-index: 4; width: 0; height: 0; pointer-events: none; }
+  .lichtstern i {
+    position: absolute; left: -170px; top: -3px; width: 340px; height: 6px; border-radius: 50%;
+    background: radial-gradient(closest-side, #fff 0%, rgba(255,246,214,.7) 40%, rgba(255,246,214,0) 100%);
+    animation: lichtstern 1.25s ease-out forwards;
+  }
+  .lichtstern i:nth-child(2) { --w: 90deg; }
+  .lichtstern i:nth-child(3) { --w: 45deg; --k: .5; }
+  .lichtstern i:nth-child(4) { --w: -45deg; --k: .5; }
+  .lichtstern b {
+    position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255,255,255,.95) 0%, rgba(255,240,190,.5) 40%, rgba(255,240,190,0) 100%);
+    animation: lichthof 1.25s ease-out forwards;
+  }
+  @keyframes lichtstern {
+    0%   { transform: rotate(var(--w, 0deg)) scaleX(0); opacity: 0; }
+    30%  { transform: rotate(var(--w, 0deg)) scaleX(var(--k, 1)); opacity: 1; }
+    100% { transform: rotate(var(--w, 0deg)) scaleX(calc(var(--k, 1) * .6)); opacity: 0; }
+  }
+  @keyframes lichthof { 0% { transform: scale(.2); opacity: 0; } 30% { transform: scale(1.3); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+
+  .insel { display: block; width: 100%; height: auto; margin-top: 18px; position: relative; z-index: 1; }
+
+  /* ---------- Was hinter dem Türchen liegt ---------- */
+
+  .inhalt {
+    position: relative;
+    margin-top: 22px; padding: 30px 18px 34px; text-align: center;
+    background: var(--creme);
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px var(--gold-2), inset 0 0 0 6px var(--creme), inset 0 0 0 7px rgba(180,138,50,.45);
+  }
+  .inhalt[hidden] { display: none; }
+  .inhalt .tag { font-size: 11px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-2); }
+  .inhalt .kristall {
+    width: 150px; height: 150px; margin: 14px auto 4px; display: grid; place-items: center; border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(180,138,50,.5), 0 18px 34px -18px rgba(0,0,0,.45);
+  }
+  .inhalt .kristall img { width: 78%; height: 78%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.28)); }
+  .inhalt .kristall .punkt { width: 58%; height: 58%; border-radius: 50%; box-shadow: inset -8px -10px 18px rgba(0,0,0,.18), inset 6px 8px 12px rgba(255,255,255,.55); }
+  .inhalt h2 {
+    font-family: "Playfair Display", Georgia, serif; font-weight: 500;
+    font-size: clamp(32px, 8.6vw, 46px); line-height: 1.12; margin: 8px 0 2px; text-wrap: balance;
+  }
+  .inhalt .zeile { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 18px; color: var(--rot); margin: 0 0 14px; text-wrap: balance; }
+  .inhalt .text { max-width: 54ch; margin: 0 auto; font-size: 15px; text-wrap: pretty; }
+  .inhalt .text p { margin: 0 0 10px; }
+  .inhalt .trenner { color: var(--gold-2); letter-spacing: .6em; padding-left: .6em; margin: 16px 0 6px; font-size: 13px; }
+  .inhalt .ueber { font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; margin: 0 0 16px; }
+
+  .stuecke {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    list-style: none; padding: 0; margin: 0; text-align: left;
+  }
+  @media (min-width: 640px) { .stuecke { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+  .stuecke a {
+    display: block; height: 100%; color: inherit; text-decoration: none;
+    background: #fff; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(180,138,50,.35), 0 12px 20px -16px rgba(0,0,0,.4);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .stuecke a:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--gold-2), 0 18px 24px -16px rgba(0,0,0,.5); }
+  .stuecke .bild { position: relative; aspect-ratio: 1; background: #F5F4F1; overflow: hidden; }
+  .kartenstern {
+    position: absolute; width: 16px; height: 16px; pointer-events: none;
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    animation: kartenstern .9s ease-out forwards;
+  }
+  @keyframes kartenstern {
+    0%   { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+    40%  { transform: translate(-50%, -50%) scale(var(--gr, 1)) rotate(45deg); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0) rotate(90deg); opacity: 0; }
+  }
+  .stuecke img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .stuecke .titel-s { font-size: 13px; font-weight: 500; line-height: 1.35; padding: 9px 10px 0; }
+  .stuecke .preis { font-size: 13px; color: var(--leise); padding: 2px 10px 11px; font-variant-numeric: tabular-nums; }
+  .stuecke li[hidden] { display: none; }
+  .stuecke .leer { grid-column: 1 / -1; text-align: center; color: var(--leise); font-size: 14px; }
+
+  .mehr {
+    margin: 24px auto 0; display: inline-block;
+    font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--creme); background: var(--rot); border: 0; border-radius: 30px;
+    padding: 13px 26px; cursor: pointer;
+    box-shadow: 0 0 0 1px var(--gold-2), 0 10px 18px -10px rgba(138,26,41,.8);
+  }
+  .mehr[hidden] { display: none; }
+
+  .fuss { text-align: center; color: var(--leise); font-size: 12px; margin-top: 26px; }
+  .fuss a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="huelle">
+
+  <header class="kopf" id="kopf">
+    <div class="name">La Royal</div>
+    <div class="ort">Lanzarote</div>
+  </header>
+
+  <section class="kalender" id="kalender">
+    <canvas id="glitzer" aria-hidden="true"></canvas>
+    <div class="mond" aria-hidden="true"></div>
+
+    <svg class="lichter" viewBox="0 0 400 34" aria-hidden="true">
+      <path class="schnur" d="M0,3 Q50,30 100,6 Q150,30 200,6 Q250,30 300,6 Q350,30 400,3"/>
+      <g>
+        <circle cx="25"  cy="19" r="3.4" fill="#F4D27A"/><circle cx="50"  cy="21" r="3.4" fill="#D9364A"/><circle cx="75"  cy="18" r="3.4" fill="#F7F3E8"/>
+        <circle cx="125" cy="18" r="3.4" fill="#3FA873"/><circle cx="150" cy="21" r="3.4" fill="#F4D27A"/><circle cx="175" cy="18" r="3.4" fill="#D9364A"/>
+        <circle cx="225" cy="18" r="3.4" fill="#F7F3E8"/><circle cx="250" cy="21" r="3.4" fill="#3FA873"/><circle cx="275" cy="18" r="3.4" fill="#F4D27A"/>
+        <circle cx="325" cy="18" r="3.4" fill="#D9364A"/><circle cx="350" cy="21" r="3.4" fill="#F7F3E8"/><circle cx="375" cy="19" r="3.4" fill="#3FA873"/>
+      </g>
+    </svg>
+
+    <div class="titel">
+      <div class="klein">Advent auf Lanzarote</div>
+      <h1>Funkel Adventskalender</h1>
+      <p class="unter">24 Türchen, 24 Kristallfarben. Jeden Tag bis Weihnachten funkelt ein Swarovski Kristall mit seinen Schmuckstücken.</p>
+      <div class="stern" aria-hidden="true">✦✦✦</div>
+    </div>
+
+    <p class="hinweis" id="hinweis" role="status" aria-live="polite"></p>
+
+    <div class="rahmen"><ol class="gitter" id="gitter" aria-label="24 Türchen"></ol></div>
+
+    <svg class="insel" viewBox="0 0 400 86" aria-hidden="true">
+      <defs>
+        <radialGradient id="glut" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#FF7A2B" stop-opacity=".95"/><stop offset="1" stop-color="#FF7A2B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="226" cy="24" rx="26" ry="12" fill="url(#glut)"/>
+      <path d="M-10,86 L66,40 Q78,31 92,40 L160,86 Z" fill="#1E2D5E"/>
+      <path d="M118,86 L212,28 Q226,19 240,29 L336,86 Z" fill="#16224B"/>
+      <path d="M214,27 Q226,22 238,28 L232,31 Q226,28 220,31 Z" fill="#FF7A2B"/>
+      <path d="M270,86 Q340,48 412,66 L412,86 Z" fill="#1E2D5E"/>
+      <rect x="-2" y="76" width="404" height="12" fill="#050A17"/>
+      <!-- weisse Häuser mit grünen Türen -->
+      <g>
+        <rect x="42" y="62" width="24" height="15" fill="#F6F1E4"/><rect x="62" y="56" width="14" height="21" fill="#EDE6D3"/>
+        <rect x="47" y="66" width="5" height="5" fill="#F4C95A"/><rect x="66" y="60" width="5" height="5" fill="#F4C95A"/><rect x="56" y="69" width="5" height="8" fill="#1F6B45"/>
+        <rect x="330" y="60" width="22" height="17" fill="#F6F1E4"/><rect x="348" y="66" width="20" height="11" fill="#EDE6D3"/>
+        <rect x="335" y="64" width="5" height="5" fill="#F4C95A"/><rect x="356" y="69" width="5" height="4" fill="#F4C95A"/><rect x="343" y="69" width="5" height="8" fill="#1F6B45"/>
+      </g>
+      <!-- Palmen -->
+      <g fill="none" stroke="#050A17" stroke-linecap="round">
+        <path d="M108,78 Q111,58 106,44" stroke-width="3"/>
+        <path d="M106,44 Q94,38 86,46 M106,44 Q96,32 88,32 M106,44 Q108,30 116,27 M106,44 Q118,36 126,42 M106,44 Q116,44 122,52 M106,44 Q98,46 94,54" stroke-width="2.4"/>
+        <path d="M300,78 Q297,62 302,50" stroke-width="2.6"/>
+        <path d="M302,50 Q292,44 284,50 M302,50 Q294,38 286,39 M302,50 Q304,38 311,35 M302,50 Q312,43 320,48 M302,50 Q310,51 315,58 M302,50 Q295,52 291,59" stroke-width="2.2"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="inhalt" id="inhalt" hidden aria-live="polite">
+    <div class="tag" id="inhaltTag"></div>
+    <div class="kristall" id="inhaltKristall"></div>
+    <h2 id="inhaltName"></h2>
+    <p class="zeile" id="inhaltZeile"></p>
+    <div class="text" id="inhaltText"></div>
+    <div class="trenner" aria-hidden="true">✦✦✦</div>
+    <p class="ueber" id="inhaltUeber"></p>
+    <ul class="stuecke" id="stuecke"></ul>
+    <button class="mehr" id="mehr" type="button" hidden>Alle Stücke zeigen</button>
+  </section>
+
+  <footer class="fuss" id="fuss">
+    <a href="https://laroyallanzarote.com" target="_top">laroyallanzarote.com</a>
+  </footer>
+
+</div>
+
+<!--FOTOS-ANFANG-->
+<script>
+/* Kristallfotos: dieselbe Datei wie beim Funkel Orakel. Liegt sie nicht neben
+   dieser Seite, wird sie von der Online-Adresse geholt. Ohne Fotos zeigt die
+   Seite einen farbigen Punkt. */
+(function () {
+  function laden(src, beiFehler) {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { if (window.fotosDa) window.fotosDa(); };
+    s.onerror = beiFehler || null;
+    document.head.appendChild(s);
+  }
+  laden("orakel-fotos.js", function () {
+    laden("https://tanjalaroyal.github.io/la-royal-konfigurator/orakel-fotos.js");
+  });
+})();
+</script>
+<!--FOTOS-ENDE-->
+
+<script>
+(function () {
+  "use strict";
+
+  var JAHR = 2026;
+  var SHOP = "https://laroyallanzarote.com";
+  var ZUERST = 8;                       // so viele Stücke zeigt ein Türchen sofort
+
+  /* ---------- Die 24 Türchen: Tag, Kristallfarbe, Hexcode ---------- */
+  var TUERCHEN = [
+    [1,  "Venus",                        "#7B4A26"],
+    [2,  "Türkise Lagune AB",            "#04AD99"],
+    [3,  "Pinke Buganvilla AB",          "#DF1683"],
+    [4,  "Olivin Grün",                  "#85A752"],
+    [5,  "Citrin Gelb AB",               "#FDF158"],
+    [6,  "Rotes Magma",                  "#A32A0A"],
+    [7,  "Himmelblau AB",                "#99D6F8"],
+    [8,  "Silbermine AB",                "#67655F"],
+    [9,  "El Golfo Grün",                "#0B6F0D"],
+    [10, "Abendsonne",                   "#FACB35"],
+    [11, "Türkiser Opal AB",             "#80D3D1"],
+    [12, "Sonnengeküsst",                "#C8A87A"],
+    [13, "Capri Blau AB",                "#013CAC"],
+    [14, "Zitrus Grün",                  "#D0EC40"],
+    [15, "Rose AB",                      "#EE8FB8"],
+    [16, "Nachtblau",                    "#36537D"],
+    [17, "Manrique Orange",              "#FF8C00"],
+    [18, "Meeresblau",                   "#3547A6"],
+    [19, "Hibiskus Rot AB",              "#D00F10"],
+    [20, "Smaragd AB",                   "#20725A"],
+    [21, "Atlantik Türkis dunkel matt",  "#3CA6B2"],
+    [22, "Vulkanglas",                   "#1A1A1A"],
+    [23, "Schimmer Perle",               "#FEFEFC"],
+    [24, "Glühende Lava",                "#FE5302"]
+  ];
+
+  /* ---------- So hängen die Türchen im Kalender: durcheinander ----------
+     Reihenfolge von links oben nach rechts unten. Grosse Türchen:
+     der 24. (doppelt so breit und hoch), die Adventssonntage 6, 13 und 20
+     (doppelt so breit), dazu zwei hohe. */
+  var HAENGUNG = [7, 18, 24, 3, 11, 15, 6, 1, 9, 22, 20, 4, 17, 12, 2, 23, 13, 8, 19, 5, 14, 21, 10, 16];
+  var GROESSE = { 24: "gross", 6: "breit", 13: "breit", 20: "breit", 1: "hoch", 12: "hoch" };
+
+  /* ---------- Inhalt der Türchen ----------
+     Je Tag: zeile (Überschrift in einem Satz), text (Absätze zur Farbe) und
+     stuecke (Name, Adresse im Shop, Bild, Preis). Hier stehen nur Türchen,
+     die schon offen sind. */
+  var ADVENT_DATEN = /*DATEN-ANFANG*/{
+    1: {
+      zeile: "Hell wie Champagner, dunkel wie Cognac",
+      text: [
+        "Durch den Farbverlauf sieht jede Kristall Perle ein bisschen anders aus.",
+        "Venus ist die römische Göttin der Liebe und der Schönheit. Sie ist aber auch ein Planet aus Hitze und Vulkan, dessen Oberfläche zu grossen Teilen aus erstarrter Lava besteht."
+      ],
+      stuecke: [
+        { n: "Venus Armband - Pur", u: "/products/venus-armband-pur", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/839074698/6459285525.jpg", p: 50 },
+        { n: "Venus Energie Armband", u: "/products/venus-energie-armband", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/873465856/6348311431.jpg", p: 45 },
+        { n: "Venus Doppel Kristall Armband", u: "/products/venus-doppel-kristall-armband", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/833647579/6344636716.jpg", p: 45 },
+        { n: "Venus Kristall Bündel Ohrringe", u: "/products/venus-kristall-bundel-ohrringe", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/873460746/6348460490.jpg", p: 55 },
+        { n: "Venus - Kristall Bündel Charm", u: "/products/venus-kristall-bundel-charm", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/873498008/6348465749.jpg", p: 35 },
+        { n: "Venus Kristall Perle und Lava - Ring", u: "/products/venus-kristall-perle-und-lava-ring", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/836725903/6339039565.jpg", p: 25 },
+        { n: "Marea (Gezeiten) Armband", u: "/products/marea-gezeiten-armband", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597811/6391626201.jpg", p: 50 },
+        { n: "Marea (Gezeiten) Bündel Ohrringe", u: "/products/marea-gezeiten-bundel-ohrringe", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582916/6391611320.jpg", p: 55 },
+        { n: "Marea (Gezeiten) Bündel Charm", u: "/products/marea-gezeiten-bundel-charm", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582907/6391463730.jpg", p: 35 },
+        { n: "Alma (Seele) Bündel Ohrringe", u: "/products/alma-seele-bundel-ohrringe", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569695/6391535386.jpg", p: 55 },
+        { n: "Brasa (Glut) Bündel Ohrringe", u: "/products/brasa-glut-bundel-ohrringe", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582920/6391535392.jpg", p: 55 },
+        { n: "Abrazo (Umarmung) Armband", u: "/products/abrazo-umarmung-armband", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878668725/6422010833.jpg", p: 45 },
+        { n: "Abrazo (Umarmung) Bündel Charm", u: "/products/abrazo-umarmung-bundel-charm", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878670182/6421997905.jpg", p: 35 },
+        { n: "Fortuna (Glück) Armband", u: "/products/fortuna-gluck-armband", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878668726/6422012949.jpg", p: 45 },
+        { n: "Fortuna (Glück) Bündel Charm", u: "/products/fortuna-gluck-bundel-charm", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878669170/6422004031.jpg", p: 35 }
+      ]
+    }
+  }/*DATEN-ENDE*/;
+
+  function $(id) { return document.getElementById(id); }
+  var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Welcher Tag ist heute (deutsche Zeit) ---------- */
+  function heute() {
+    var m = /tag=(\d+)/.exec(location.hash);          // Tanjas Vorschau: #tag=6
+    if (m) return Math.max(0, Math.min(24, +m[1]));
+    var t = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" })
+      .formatToParts(new Date()).forEach(function (p) { t[p.type] = +p.value; });
+    if (t.year === JAHR && t.month === 12) return Math.min(24, t.day);
+    if (t.year > JAHR) return 24;                     // nach Weihnachten bleibt alles offen
+    return 0;                                          // vor dem 1. Dezember ist alles zu
+  }
+
+  /* ---------- Kristall: Foto oder farbiger Punkt ---------- */
+  function hell(hex, anteil) {                         // heller Ton der Farbe
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    function mix(c) { return Math.round(c + (255 - c) * anteil); }
+    return "rgb(" + mix(r) + "," + mix(g) + "," + mix(b) + ")";
+  }
+  function schein(hex) {                               // Lichtschein hinter dem Kristall
+    return "radial-gradient(circle at 50% 42%, #fff 0%, " + hell(hex, .9) + " 38%, " + hell(hex, .62) + " 100%)";
+  }
+  function kristall(name, hex) {
+    var fotos = window.ORAKEL_FOTOS || {};
+    if (fotos[name]) {
+      var img = document.createElement("img");
+      img.src = fotos[name]; img.alt = "";
+      return img;
+    }
+    var p = document.createElement("span");
+    p.className = "punkt";
+    p.style.background = hex;
+    return p;
+  }
+
+  /* ---------- Türchen aufbauen ---------- */
+  var tagHeute = heute();
+  var gitter = $("gitter");
+  var tueren = {};
+
+  HAENGUNG.forEach(function (tag, platz) {
+    var t = TUERCHEN[tag - 1], name = t[1], hex = t[2];
+    var li = document.createElement("li");
+    if (GROESSE[tag]) li.className = GROESSE[tag];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tuer f" + (platz * 3 + tag) % 4;
+    var blatt = document.createElement("span");
+    blatt.className = "blatt";
+    blatt.textContent = tag;
+
+    if (tag > tagHeute) {
+      b.classList.add("zu");
+      b.setAttribute("aria-label", "Türchen " + tag + ", noch geschlossen");
+    } else {
+      var innen = document.createElement("span");
+      innen.className = "innen";
+      innen.style.background = schein(hex);
+      innen.dataset.name = name; innen.dataset.hex = hex;
+      innen.appendChild(kristall(name, hex));
+      var z = document.createElement("span");
+      z.className = "zahl-klein"; z.textContent = tag;
+      innen.appendChild(z);
+      b.appendChild(innen);
+      if (tag === tagHeute) {
+        b.classList.add("heute");
+        var s = document.createElement("span");
+        s.className = "schleife"; s.textContent = "heute";
+        blatt.appendChild(s);
+      } else {
+        b.classList.add("offen");
+      }
+      b.setAttribute("aria-label", "Türchen " + tag + ": " + name);
+    }
+    b.appendChild(blatt);
+    b.addEventListener("click", function () { klick(tag); });
+    li.appendChild(b);
+    gitter.appendChild(li);
+    tueren[tag] = b;
+  });
+
+  // Kommen die Fotos erst nach dem Aufbau an, werden die Punkte getauscht.
+  window.fotosDa = function () {
+    document.querySelectorAll(".innen").forEach(function (innen) {
+      var alt = innen.querySelector(".punkt");
+      if (!alt) return;
+      var neu = kristall(innen.dataset.name, innen.dataset.hex);
+      if (neu.tagName === "IMG") innen.replaceChild(neu, alt);
+    });
+    if (gezeigt) zeigen(gezeigt, true);
+  };
+
+  /* ---------- Funken beim Öffnen ---------- */
+  function funken(b) {
+    if (ruhig) return;
+    var k = $("kalender").getBoundingClientRect(), r = b.getBoundingClientRect();
+    var x = r.left - k.left + r.width / 2, y = r.top - k.top + r.height / 2;
+    var ls = document.createElement("span");
+    ls.className = "lichtstern"; ls.style.left = x + "px"; ls.style.top = y + "px";
+    ls.innerHTML = "<b></b><i></i><i></i><i></i><i></i>";
+    $("kalender").appendChild(ls);
+    setTimeout(function () { ls.remove(); }, 1400);
+    var farben = ["#fff", "#fff", "#E6C573", "#FFECAA", "#FFD6EB", "#CDE8FF"];
+    for (var i = 0; i < 54; i++) {
+      var f = document.createElement("span");
+      var w = Math.random() * Math.PI * 2, weit = 30 + Math.random() * 150;
+      f.className = "funke";
+      f.style.left = x + "px"; f.style.top = y + "px";
+      f.style.setProperty("--dx", Math.cos(w) * weit + "px");
+      f.style.setProperty("--dy", Math.sin(w) * weit + "px");
+      f.style.setProperty("--gr", (.3 + Math.random() * Math.random() * 2.2).toFixed(2));
+      f.style.background = farben[i % farben.length];
+      f.style.animationDelay = (Math.random() * .45) + "s";
+      $("kalender").appendChild(f);
+      (function (el) { setTimeout(function () { el.remove(); }, 1900); })(f);
+    }
+  }
+
+  /* ---------- Funkeln auf den Schmuck-Kärtchen ----------
+     Am Rechner, solange die Maus darüber ist; am Handy kurz, wenn ein Kärtchen ins Bild kommt. */
+  var STERNFARBEN = ["#E6C573", "#F4D27A", "#fff", "#E6C573", "#FFD6EB", "#CDE8FF"];
+  function kartenSterne(bild, anzahl) {
+    for (var i = 0; i < anzahl; i++) {
+      var s = document.createElement("span");
+      s.className = "kartenstern";
+      s.style.left = (8 + Math.random() * 84) + "%";
+      s.style.top = (8 + Math.random() * 84) + "%";
+      s.style.background = STERNFARBEN[Math.floor(Math.random() * STERNFARBEN.length)];
+      s.style.setProperty("--gr", (.5 + Math.random() * 1.3).toFixed(2));
+      s.style.animationDelay = (Math.random() * .25) + "s";
+      bild.appendChild(s);
+      (function (el) { setTimeout(function () { el.remove(); }, 1300); })(s);
+    }
+  }
+  var imBlick = window.IntersectionObserver && !ruhig ? new IntersectionObserver(function (liste) {
+    liste.forEach(function (e) { if (e.isIntersecting) kartenSterne(e.target, 5); });
+  }, { threshold: .7 }) : null;
+  var mitMaus = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  function karteFunkeln(a, bild) {
+    if (ruhig) return;
+    if (mitMaus) {
+      var takt = null;
+      a.addEventListener("mouseenter", function () {
+        kartenSterne(bild, 4);
+        takt = setInterval(function () { kartenSterne(bild, 2); }, 240);
+      });
+      a.addEventListener("mouseleave", function () { clearInterval(takt); });
+    } else if (imBlick) {
+      imBlick.observe(bild);
+    }
+  }
+
+  /* ---------- Klick auf ein Türchen ---------- */
+  var gezeigt = 0;
+
+  function klick(tag) {
+    var b = tueren[tag];
+    if (tag > tagHeute) {
+      var noch = tag - tagHeute;
+      $("hinweis").textContent = "Türchen " + tag + " öffnet sich am " + tag + ". Dezember. Noch " +
+        noch + " Mal schlafen.";
+      b.classList.remove("wackelt"); void b.offsetWidth; b.classList.add("wackelt");
+      return;
+    }
+    $("hinweis").textContent = "";
+    var warZu = !b.classList.contains("offen");
+    b.classList.add("offen");
+    if (warZu) funken(b);
+    setTimeout(function () { zeigen(tag); }, warZu ? 1500 : 0);
+  }
+
+  function preis(p) {
+    var n = Number(p);
+    return isFinite(n) ? "€" + n.toFixed(2) : "";
+  }
+
+  function zeigen(tag, ohneRollen) {
+    var t = TUERCHEN[tag - 1], name = t[1], hex = t[2];
+    var daten = ADVENT_DATEN[tag] || {};
+    gezeigt = tag;
+
+    Object.keys(tueren).forEach(function (k) { tueren[k].classList.toggle("gewaehlt", +k === tag); });
+
+    $("inhaltTag").textContent = "Türchen " + tag + " · " + tag + ". Dezember";
+    $("inhaltName").textContent = name;
+    $("inhaltZeile").textContent = daten.zeile || "";
+    $("inhaltZeile").hidden = !daten.zeile;
+
+    var text = $("inhaltText");
+    text.textContent = "";
+    (daten.text || []).forEach(function (absatz) {
+      var p = document.createElement("p"); p.textContent = absatz; text.appendChild(p);
+    });
+
+    var k = $("inhaltKristall");
+    k.textContent = "";
+    k.style.background = schein(hex);
+    k.appendChild(kristall(name, hex));
+
+    var liste = $("stuecke");
+    liste.textContent = "";
+    var stuecke = daten.stuecke || [];
+    $("inhaltUeber").textContent = "Schmuckstücke mit " + name;
+    stuecke.forEach(function (s, i) {
+      var li = document.createElement("li");
+      if (i >= ZUERST) li.hidden = true;
+      var a = document.createElement("a");
+      a.href = SHOP + s.u; a.target = "_top";
+      var bild = document.createElement("div"); bild.className = "bild";
+      var img = document.createElement("img");
+      img.src = s.b; img.alt = s.n; img.loading = "lazy";
+      bild.appendChild(img);
+      var titel = document.createElement("div"); titel.className = "titel-s"; titel.textContent = s.n;
+      var pr = document.createElement("div"); pr.className = "preis"; pr.textContent = preis(s.p);
+      a.appendChild(bild); a.appendChild(titel); a.appendChild(pr);
+      li.appendChild(a); liste.appendChild(li);
+      karteFunkeln(a, bild);
+    });
+    if (!stuecke.length) {
+      var leer = document.createElement("li");
+      leer.className = "leer";
+      leer.textContent = "Die Schmuckstücke zu dieser Farbe findest du im Shop.";
+      liste.appendChild(leer);
+    }
+
+    var mehr = $("mehr");
+    mehr.hidden = stuecke.length <= ZUERST;
+    mehr.textContent = "Alle " + stuecke.length + " Stücke zeigen";
+
+    $("inhalt").hidden = false;
+    hoeheMelden();
+    if (!ohneRollen) {
+      try { $("inhalt").scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" }); } catch (e) {}
+    }
+  }
+
+  $("mehr").addEventListener("click", function () {
+    document.querySelectorAll("#stuecke li[hidden]").forEach(function (li) { li.hidden = false; });
+    this.hidden = true;
+    hoeheMelden();
+  });
+
+  if (tagHeute === 0) $("hinweis").textContent = "Am 1. Dezember öffnet sich das erste Türchen.";
+  else if (tagHeute < 24 || !/tag=/.test(location.hash)) {
+    if (tueren[tagHeute] && !tueren[tagHeute].classList.contains("offen"))
+      $("hinweis").textContent = "Türchen " + tagHeute + " wartet auf dich.";
+  }
+
+  /* ---------- Glitzer, der leise durch die Nacht fällt ---------- */
+  (function () {
+    if (ruhig) return;
+    var c = $("glitzer"), ctx = c.getContext && c.getContext("2d");
+    if (!ctx) return;
+    var teile = [], b = 0, h = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    function mass() {
+      var r = $("kalender").getBoundingClientRect();
+      b = r.width; h = r.height;
+      c.width = b * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function neu(oben) {
+      return {
+        x: Math.random() * b, y: oben ? -10 : Math.random() * h,
+        g: 1.5 + Math.random() * 3.2, v: .15 + Math.random() * .4,
+        s: Math.random() * Math.PI * 2, f: Math.random() < .3 ? "255,255,255" : "240,208,130"
+      };
+    }
+    mass();
+    for (var i = 0; i < 46; i++) teile.push(neu(false));
+    function stern(x, y, g) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - g); ctx.quadraticCurveTo(x, y, x + g, y);
+      ctx.quadraticCurveTo(x, y, x, y + g); ctx.quadraticCurveTo(x, y, x - g, y);
+      ctx.quadraticCurveTo(x, y, x, y - g); ctx.fill();
+    }
+    var zeit = 0;
+    function bild() {
+      zeit += .02;
+      ctx.clearRect(0, 0, b, h);
+      for (var i = 0; i < teile.length; i++) {
+        var t = teile[i];
+        t.y += t.v; t.x += Math.sin(zeit + t.s) * .18;
+        if (t.y > h + 10) teile[i] = t = neu(true);
+        ctx.fillStyle = "rgba(" + t.f + "," + (.25 + .6 * Math.abs(Math.sin(zeit * 1.6 + t.s))).toFixed(2) + ")";
+        stern(t.x, t.y, t.g);
+      }
+      requestAnimationFrame(bild);
+    }
+    window.addEventListener("resize", mass);
+    if (window.ResizeObserver) { try { new ResizeObserver(mass).observe($("kalender")); } catch (e) {} }
+    requestAnimationFrame(bild);
+  })();
+
+  /* ---------- Im Shop eingebettet: Markenkopf weg, Höhe melden ---------- */
+  var eingebettet = false;
+  try { eingebettet = window.self !== window.top; } catch (e) { eingebettet = true; }
+  if (eingebettet) { $("kopf").hidden = true; $("fuss").hidden = true; }
+
+  function hoeheMelden() {
+    if (!eingebettet) return;
+    var h = Math.ceil(document.querySelector(".huelle").getBoundingClientRect().height);
+    try { window.parent.postMessage({ funkelAdvent: "hoehe", hoehe: h }, "*"); } catch (e) {}
+  }
+  if (eingebettet) {
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(hoeheMelden).observe(document.querySelector(".huelle")); } catch (e) {}
+    }
+    window.addEventListener("resize", hoeheMelden);
+    window.addEventListener("load", hoeheMelden);
+    setTimeout(hoeheMelden, 250);
+    setTimeout(hoeheMelden, 1200);
+  }
+})();
+</script>
+</body>
+</html>
