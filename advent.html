@@ -254,12 +254,13 @@
   .inhalt {
     position: relative;
     margin-top: 22px; padding: 30px 18px 34px; text-align: center;
-    background: var(--creme);
+    /* Die Karte trägt die Kristallfarbe des Türchens: heller Ton als Grund, dunkler Ton als Akzent. */
+    background: linear-gradient(165deg, var(--karte-hell, var(--creme)) 0%, var(--karte-satt, var(--creme)) 100%);
     border-radius: 20px;
-    box-shadow: inset 0 0 0 1px var(--gold-2), inset 0 0 0 6px var(--creme), inset 0 0 0 7px rgba(180,138,50,.45);
+    box-shadow: inset 0 0 0 1.5px var(--akzent, var(--gold-2));
   }
   .inhalt[hidden] { display: none; }
-  .inhalt .tag { font-size: 11px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-2); }
+  .inhalt .tag { font-size: 11px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--akzent, var(--gold-2)); }
   .inhalt .kristall {
     width: 150px; height: 150px; margin: 14px auto 4px; display: grid; place-items: center; border-radius: 50%;
     box-shadow: 0 0 0 1px rgba(180,138,50,.5), 0 18px 34px -18px rgba(0,0,0,.45);
@@ -271,10 +272,10 @@
     font-family: "Playfair Display", Georgia, serif; font-weight: 500;
     font-size: clamp(32px, 8.6vw, 46px); line-height: 1.12; margin: 2px 0 2px; text-wrap: balance;
   }
-  .inhalt .zeile { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 18px; color: var(--rot); margin: 0 0 14px; text-wrap: balance; }
+  .inhalt .zeile { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 18px; color: var(--akzent, var(--rot)); margin: 0 0 14px; text-wrap: balance; }
   .inhalt .text { max-width: 54ch; margin: 0 auto; font-size: 15px; text-wrap: pretty; }
   .inhalt .text p { margin: 0 0 10px; }
-  .inhalt .trenner { color: var(--gold-2); letter-spacing: .6em; padding-left: .6em; margin: 16px 0 6px; font-size: 13px; }
+  .inhalt .trenner { color: var(--akzent, var(--gold-2)); letter-spacing: .6em; padding-left: .6em; margin: 16px 0 6px; font-size: 13px; }
   .inhalt .ueber { font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; margin: 0 0 16px; }
 
   .stuecke {
@@ -309,9 +310,9 @@
   .mehr {
     margin: 24px auto 0; display: inline-block;
     font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--creme); background: var(--rot); border: 0; border-radius: 30px;
+    color: #fff; background: var(--akzent, var(--rot)); border: 0; border-radius: 30px;
     padding: 13px 26px; cursor: pointer;
-    box-shadow: 0 0 0 1px var(--gold-2), 0 10px 18px -10px rgba(138,26,41,.8);
+    box-shadow: 0 10px 18px -10px rgba(0,0,0,.6);
   }
   .mehr[hidden] { display: none; }
 
@@ -2328,6 +2329,26 @@
     function mix(c) { return Math.round(c + (255 - c) * anteil); }
     return "rgb(" + mix(r) + "," + mix(g) + "," + mix(b) + ")";
   }
+  function dunkel(hex, anteil) {                       // dunkler Ton der Farbe
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    function mix(c) { return Math.round(c * (1 - anteil)); }
+    return "rgb(" + mix(r) + "," + mix(g) + "," + mix(b) + ")";
+  }
+  function helligkeit(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  }
+  function karteFaerben(hex) {                         // die Karte in der Kristallfarbe
+    var k = $("inhalt"), hl = helligkeit(hex);
+    if (hl > .93) {                                    // fast weisse Kristalle: warmes Weiss mit Gold
+      k.style.setProperty("--karte-hell", "#FFFFFF"); k.style.setProperty("--karte-satt", "#F4EFE3");
+      k.style.setProperty("--akzent", "#B48A32");
+    } else {
+      k.style.setProperty("--karte-hell", hell(hex, hl < .2 ? .9 : .92));
+      k.style.setProperty("--karte-satt", hell(hex, hl < .2 ? .72 : .68));
+      k.style.setProperty("--akzent", dunkel(hex, hl > .6 ? .55 : .25));
+    }
+  }
   function schein(hex) {                               // Lichtschein hinter dem Kristall
     return "radial-gradient(circle at 50% 42%, #fff 0%, " + hell(hex, .9) + " 38%, " + hell(hex, .62) + " 100%)";
   }
@@ -2503,6 +2524,7 @@
       var p = document.createElement("p"); p.textContent = absatz; text.appendChild(p);
     });
 
+    karteFaerben(hex);
     var k = $("inhaltKristall");
     k.textContent = "";
     k.style.background = schein(hex);
