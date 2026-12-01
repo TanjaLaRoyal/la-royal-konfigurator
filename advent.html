@@ -1039,7 +1039,14 @@
     $("inhalt").hidden = false;
     hoeheMelden();
     if (!ohneRollen) {
-      try { $("inhalt").scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" }); } catch (e) {}
+      if (eingebettet) {
+        // Im Shop steckt der Kalender in einem Rahmen und kann die Shop-Seite nicht selbst bewegen.
+        // Er meldet dem Shop, wie weit unten der Inhalt beginnt; der Einbau-Code fährt dorthin.
+        var oben = Math.round($("inhalt").getBoundingClientRect().top + (window.pageYOffset || 0));
+        try { window.parent.postMessage({ funkelAdvent: "rollen", y: oben }, "*"); } catch (e) {}
+      } else {
+        try { $("inhalt").scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" }); } catch (e) {}
+      }
     }
   }
 
