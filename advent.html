@@ -463,34 +463,347 @@
 
   /* ---------- Inhalt der Türchen ----------
      Je Tag: zeile (Überschrift in einem Satz), text (Absätze zur Farbe) und
-     stuecke (Name, Adresse im Shop, Bild, Preis). Hier stehen nur Türchen,
-     die schon offen sind. */
+     stuecke (Name, Adresse im Shop, Bild, Preis). Gefüllt wird bis drei Tage
+     im Voraus, mit tuerchen_bauen.py; von Hand wird hier nichts geändert. */
   var ADVENT_DATEN = /*DATEN-ANFANG*/{
-    1: {
-      zeile: "Hell wie Champagner, dunkel wie Cognac",
-      text: [
-        "Durch den Farbverlauf sieht jede Kristall Perle ein bisschen anders aus.",
-        "Venus ist die römische Göttin der Liebe und der Schönheit. Sie ist aber auch ein Planet aus Hitze und Vulkan, dessen Oberfläche zu grossen Teilen aus erstarrter Lava besteht."
-      ],
-      stuecke: [
-        { n: "Venus Armband - Pur", u: "/products/venus-armband-pur", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/839074698/6459285525.jpg", p: 50 },
-        { n: "Venus Energie Armband", u: "/products/venus-energie-armband", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/873465856/6348311431.jpg", p: 45 },
-        { n: "Venus Doppel Kristall Armband", u: "/products/venus-doppel-kristall-armband", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/833647579/6344636716.jpg", p: 45 },
-        { n: "Venus Kristall Bündel Ohrringe", u: "/products/venus-kristall-bundel-ohrringe", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/873460746/6348460490.jpg", p: 55 },
-        { n: "Venus - Kristall Bündel Charm", u: "/products/venus-kristall-bundel-charm", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/873498008/6348465749.jpg", p: 35 },
-        { n: "Venus Kristall Perle und Lava - Ring", u: "/products/venus-kristall-perle-und-lava-ring", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/836725903/6339039565.jpg", p: 25 },
-        { n: "Marea (Gezeiten) Armband", u: "/products/marea-gezeiten-armband", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597811/6391626201.jpg", p: 50 },
-        { n: "Marea (Gezeiten) Bündel Ohrringe", u: "/products/marea-gezeiten-bundel-ohrringe", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582916/6391611320.jpg", p: 55 },
-        { n: "Marea (Gezeiten) Bündel Charm", u: "/products/marea-gezeiten-bundel-charm", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582907/6391463730.jpg", p: 35 },
-        { n: "Alma (Seele) Bündel Ohrringe", u: "/products/alma-seele-bundel-ohrringe", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569695/6391535386.jpg", p: 55 },
-        { n: "Brasa (Glut) Bündel Ohrringe", u: "/products/brasa-glut-bundel-ohrringe", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582920/6391535392.jpg", p: 55 },
-        { n: "Abrazo (Umarmung) Armband", u: "/products/abrazo-umarmung-armband", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878668725/6422010833.jpg", p: 45 },
-        { n: "Abrazo (Umarmung) Bündel Charm", u: "/products/abrazo-umarmung-bundel-charm", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878670182/6421997905.jpg", p: 35 },
-        { n: "Fortuna (Glück) Armband", u: "/products/fortuna-gluck-armband", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878668726/6422012949.jpg", p: 45 },
-        { n: "Fortuna (Glück) Bündel Charm", u: "/products/fortuna-gluck-bundel-charm", b: "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878669170/6422004031.jpg", p: 35 }
-      ]
-    }
-  }/*DATEN-ENDE*/;
+ "1": {
+  "zeile": "Hell wie Champagner, dunkel wie Cognac",
+  "text": [
+   "Durch den Farbverlauf sieht jede Kristall Perle ein bisschen anders aus.",
+   "Venus ist die römische Göttin der Liebe und der Schönheit. Sie ist aber auch ein Planet aus Hitze und Vulkan, dessen Oberfläche zu grossen Teilen aus erstarrter Lava besteht."
+  ],
+  "stuecke": [
+   {
+    "n": "Venus Energie Armband",
+    "u": "/products/venus-energie-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/873465856/6348311431.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Venus Armband - Pur",
+    "u": "/products/venus-armband-pur",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/839074698/6459285525.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Venus Doppel Kristall Armband",
+    "u": "/products/venus-doppel-kristall-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/833647579/6344636716.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Venus Kristall Bündel Ohrringe",
+    "u": "/products/venus-kristall-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/873460746/6348460490.jpg",
+    "p": 55.0
+   },
+   {
+    "n": "Venus - Kristall Bündel Charm",
+    "u": "/products/venus-kristall-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/873498008/6348465749.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Venus Kristall Perle und Lava - Ring",
+    "u": "/products/venus-kristall-perle-und-lava-ring",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/836725903/6339039565.jpg",
+    "p": 25.0
+   },
+   {
+    "n": "Brasa (Glut) Bündel Ohrringe",
+    "u": "/products/brasa-glut-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582920/6391535392.jpg",
+    "p": 55.0
+   },
+   {
+    "n": "Abrazo (Umarmung) Bündel Charm",
+    "u": "/products/abrazo-umarmung-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878670182/6421997905.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Fortuna (Glück) Armband",
+    "u": "/products/fortuna-gluck-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878668726/6422012949.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Fortuna (Glück) Bündel Charm",
+    "u": "/products/fortuna-gluck-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878669170/6422004031.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Música (Musik) Armband",
+    "u": "/products/knallerfarben-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876490641/6459284745.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Alma (Seele) Bündel Ohrringe",
+    "u": "/products/alma-seele-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569695/6391535386.jpg",
+    "p": 55.0
+   },
+   {
+    "n": "Marea (Gezeiten) Armband",
+    "u": "/products/marea-gezeiten-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597811/6391626201.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Marea (Gezeiten) Bündel Ohrringe",
+    "u": "/products/marea-gezeiten-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582916/6391611320.jpg",
+    "p": 55.0
+   },
+   {
+    "n": "Marea (Gezeiten) Bündel Charm",
+    "u": "/products/marea-gezeiten-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582907/6391463730.jpg",
+    "p": 35.0
+   }
+  ]
+ },
+ "2": {
+  "zeile": "",
+  "text": [],
+  "stuecke": [
+   {
+    "n": "Türkise Lagune Kristall Tropfen Charm",
+    "u": "/products/turkise-lagune-kristall-tropfen-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/5054035579.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Tormenta (Sturm) Armband",
+    "u": "/products/turkis-silbermine-doppel-kristall-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876138202/6384701664.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Marea (Gezeiten) Armband",
+    "u": "/products/marea-gezeiten-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597811/6391626201.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Marea (Gezeiten) Bündel Ohrringe",
+    "u": "/products/marea-gezeiten-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582916/6391611320.jpg",
+    "p": 55.0
+   },
+   {
+    "n": "Marea (Gezeiten) Bündel Charm",
+    "u": "/products/marea-gezeiten-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582907/6391463730.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Mar (Meer) Armband",
+    "u": "/products/mar-meer-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569705/6459269733.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Oasis (Oase) Sternschnuppen Ohrringe",
+    "u": "/products/oasis-oase-sternschnuppen-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876961052/6397110423.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Oasis (Oase) Bündel Charm",
+    "u": "/products/oasis-oase-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569694/6391535298.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Mojito Armband",
+    "u": "/products/mojito-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582929/6459269715.jpg",
+    "p": 50.0
+   }
+  ]
+ },
+ "3": {
+  "zeile": "",
+  "text": [
+   "Pinke Buganvilla leuchtet so kraftvoll wie die heimische Lanzarote Pflanze. Sie erblüht selbst zwischen Lava und Wind in intensivem Pink."
+  ],
+  "stuecke": [
+   {
+    "n": "Pinke Buganvilla AB Armband - Pur",
+    "u": "/products/pinke-buganvilla-armband-pur",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/830774130/6459284935.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Pinke Buganvilla AB Doppel Kristall Armband",
+    "u": "/products/pinke-buganvilla-doppel-kristall-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/830759859/6344704370.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Pinke Buganvilla Energie Armband",
+    "u": "/products/pinke-buganvilla-energie-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/787343852/6344710012.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Pinke Buganvilla AB Stab Ohrringe",
+    "u": "/products/pink-buganvilla-stab-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/830759770/6344697814.jpg",
+    "p": 40.0
+   },
+   {
+    "n": "Amor (Liebe) Armband",
+    "u": "/products/amor-liebe-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597804/6459284727.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Pasión (Leidenschaft) Armband",
+    "u": "/products/pasion-leidenschaft-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569700/6459280373.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Fiesta (Fest) Armband",
+    "u": "/products/fiesta-fest-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569704/6459278243.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Fiesta (Fest) Bündel Ohrringe",
+    "u": "/products/fiesta-fest-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582914/6391490248.jpg",
+    "p": 55.0
+   },
+   {
+    "n": "Fiesta (Fest) Bündel Charm",
+    "u": "/products/fiesta-fest-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582906/6391491134.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Alegría (Freude) Armband",
+    "u": "/products/alegria-freude-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597808/6459284697.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Sonrisa (Lächeln) Armband",
+    "u": "/products/sonrisa-lacheln-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582925/6391535476.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Pink Lady Armband",
+    "u": "/products/pink-lady-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597788/6459284739.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Bonita (Hübsche) Armband",
+    "u": "/products/bonita-hubsche-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569697/6391535410.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Paraíso (Paradies) Armband",
+    "u": "/products/paraiso-paradies-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582930/6459270597.jpg",
+    "p": 50.0
+   }
+  ]
+ },
+ "4": {
+  "zeile": "",
+  "text": [
+   "Die Swarovski Farbe Peridot erinnert an die grünen Olivine, die du hier überall zwischen schwarzer Lava auf Lanzarote entdecken kannst."
+  ],
+  "stuecke": [
+   {
+    "n": "Olivin Grün Armband - Pur",
+    "u": "/products/olivin-grun-armband-pur",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/858858428/6459285519.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Olivin Grün Energie Armband",
+    "u": "/products/olivin-grun-energie-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/858770553/6345059954.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "XL Olivin Grün Armband Klassik Design",
+    "u": "/products/xl-olivin-grun-armband-klassik-design",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/852515292/6000934698.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "XL Olivin Grün Charm Armband",
+    "u": "/products/xl-olivin-grun-charm-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/852518760/6341954743.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Olivin Grün Tropfen Ohrringe",
+    "u": "/products/olivin-grun-tropfen-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/852672666/6004122380.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "XL Olivin Grün Stab Klappcreolen",
+    "u": "/products/xl-olivin-grun-stab-klappcreolen",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/852480588/6000488793.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "XL Olivin Grün Stab Ohrringe",
+    "u": "/products/xl-olivin-grun-stab-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/852480781/6341757613.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Olivin Grün XL Kristall - Charm",
+    "u": "/products/olivin-grun-xl-kristall-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/852662993/6003987751.jpg",
+    "p": 30.0
+   },
+   {
+    "n": "Olivin Grün Kristall Tropfen Charm",
+    "u": "/products/olivin-grun-kristall-tropfen-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/767745062/5054060154.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Calor (Wärme) Bündel Ohrringe",
+    "u": "/products/calor-warme-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582919/6391611376.jpg",
+    "p": 55.0
+   },
+   {
+    "n": "Palmera (Palme) Armband",
+    "u": "/products/palmera-palme-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597810/6459283325.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Armonía (Harmonie) Bündel Charm",
+    "u": "/products/armonia-harmonie-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569692/6391490182.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Mojito Armband",
+    "u": "/products/mojito-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582929/6459269715.jpg",
+    "p": 50.0
+   }
+  ]
+ }
+}/*DATEN-ENDE*/;
 
   function $(id) { return document.getElementById(id); }
   var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
