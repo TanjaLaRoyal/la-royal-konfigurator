@@ -305,6 +305,10 @@
   .stuecke .titel-s { font-size: 13px; font-weight: 500; line-height: 1.35; padding: 9px 10px 0; }
   .stuecke .preis { font-size: 13px; color: var(--leise); padding: 2px 10px 11px; font-variant-numeric: tabular-nums; }
   .stuecke li[hidden] { display: none; }
+  .stuecke li.gross { grid-column: span 2; }
+  .stuecke li.gross a { box-shadow: 0 0 0 2px var(--gold-2), 0 16px 26px -16px rgba(0,0,0,.5); }
+  .stuecke li.gross .titel-s { font-size: 16px; font-weight: 600; padding: 12px 14px 0; }
+  .stuecke li.gross .preis { font-size: 15px; padding: 3px 14px 14px; }
   .stuecke .leer { grid-column: 1 / -1; text-align: center; color: var(--leise); font-size: 14px; }
 
   .mehr {
@@ -463,6 +467,9 @@
      (doppelt so breit), dazu zwei hohe. */
   var HAENGUNG = [7, 18, 24, 3, 11, 15, 6, 1, 9, 22, 20, 4, 17, 12, 2, 23, 13, 8, 19, 5, 14, 21, 10, 16];
   var GROESSE = { 24: "gross", 6: "breit", 13: "breit", 20: "breit", 1: "hoch", 12: "hoch" };
+  /* Stücke, die hinter einem Türchen als grosse Kacheln zuerst stehen (Adresse im Shop).
+     6: Rotes Magma ist wieder da, mit Mega Kristall Charm und Mega Kristall Ohrringen. */
+  var GROSS = { 6: ["/products/rote-magma-mega-kristall-charm", "/products/rotes-magma-mega-kristall-ohrringe"] };
 
   /* ---------- Inhalt der Türchen ----------
      Je Tag: zeile (Überschrift in einem Satz), text (Absätze zur Farbe) und
@@ -489,6 +496,12 @@
     "p": 50.0
    },
    {
+    "n": "Venus Doppel Kristall Armband",
+    "u": "/products/venus-doppel-kristall-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/833647579/6344636716.jpg",
+    "p": 45.0
+   },
+   {
     "n": "Venus Kristall Bündel Ohrringe",
     "u": "/products/venus-kristall-bundel-ohrringe",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/873460746/6348460490.jpg",
@@ -505,12 +518,6 @@
     "u": "/products/venus-kristall-perle-und-lava-ring",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/836725903/6339039565.jpg",
     "p": 25.0
-   },
-   {
-    "n": "Venus Doppel Kristall Armband",
-    "u": "/products/venus-doppel-kristall-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/833647579/6344636716.jpg",
-    "p": 45.0
    },
    {
     "n": "Brasa (Glut) Bündel Ohrringe",
@@ -543,6 +550,24 @@
     "p": 35.0
    },
    {
+    "n": "Sangría Armband",
+    "u": "/products/sangria-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575259/6478750805.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Sangría Stab Ohrringe",
+    "u": "/products/sangria-stab-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577002/6478750811.jpg",
+    "p": 40.0
+   },
+   {
+    "n": "Sangría Bündel Charm",
+    "u": "/products/sangria-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575260/6478750799.jpg",
+    "p": 35.0
+   },
+   {
     "n": "Música (Musik) Armband",
     "u": "/products/knallerfarben-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876490641/6459284745.jpg",
@@ -570,24 +595,6 @@
     "n": "Marea (Gezeiten) Bündel Charm",
     "u": "/products/marea-gezeiten-bundel-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582907/6391463730.jpg",
-    "p": 35.0
-   },
-   {
-    "n": "Sangría Armband",
-    "u": "/products/sangria-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575259/6478750805.jpg",
-    "p": 50.0
-   },
-   {
-    "n": "Sangría Stab Ohrringe",
-    "u": "/products/sangria-stab-ohrringe",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577002/6478750811.jpg",
-    "p": 40.0
-   },
-   {
-    "n": "Sangría Bündel Charm",
-    "u": "/products/sangria-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575260/6478750799.jpg",
     "p": 35.0
    },
    {
@@ -891,10 +898,22 @@
     "p": 25.0
    },
    {
+    "n": "Calor (Wärme) Bündel Ohrringe",
+    "u": "/products/calor-warme-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582919/6391611376.jpg",
+    "p": 55.0
+   },
+   {
     "n": "Palmera (Palme) Armband",
     "u": "/products/palmera-palme-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597810/6459283325.jpg",
     "p": 45.0
+   },
+   {
+    "n": "Caribe (Karibik) Armband",
+    "u": "/products/caribe-karibik-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574255/6478750621.jpg",
+    "p": 50.0
    },
    {
     "n": "Armonía (Harmonie) Bündel Charm",
@@ -907,18 +926,6 @@
     "u": "/products/mojito-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582929/6459269715.jpg",
     "p": 50.0
-   },
-   {
-    "n": "Caribe (Karibik) Armband",
-    "u": "/products/caribe-karibik-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574255/6478750621.jpg",
-    "p": 50.0
-   },
-   {
-    "n": "Calor (Wärme) Bündel Ohrringe",
-    "u": "/products/calor-warme-bundel-ohrringe",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582919/6391611376.jpg",
-    "p": 55.0
    }
   ]
  },
@@ -928,6 +935,12 @@
    "Eine Kristall Farbe wie eine Rose. Kräftiges Pink mit einem Schimmer, der von Flieder über Pfirsich bis Silberblau wandert. Verspielt und auffällig."
   ],
   "stuecke": [
+   {
+    "n": "Rose AB Armband - Pur",
+    "u": "/products/rose-ab-armband-pur",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/868851001/6459285507.jpg",
+    "p": 50.0
+   },
    {
     "n": "Rose AB Doppel Kristall Armband",
     "u": "/products/rose-ab-doppel-kristall-armband",
@@ -951,12 +964,6 @@
     "u": "/products/rose-ab-kristall-bundel-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/868839096/6307064867.jpg",
     "p": 35.0
-   },
-   {
-    "n": "Rose AB Armband - Pur",
-    "u": "/products/rose-ab-armband-pur",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/868851001/6459285507.jpg",
-    "p": 50.0
    },
    {
     "n": "Linda (die Schöne) Armband",
@@ -1045,6 +1052,18 @@
     "p": 35.0
    },
    {
+    "n": "Rotes Magma Mega Kristall Ohrringe",
+    "u": "/products/rotes-magma-mega-kristall-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879225822/6436190543.jpg",
+    "p": 55.0
+   },
+   {
+    "n": "Rote Magma Mega Kristall - Charm",
+    "u": "/products/rote-magma-mega-kristall-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879233502/6436189929.jpg",
+    "p": 45.0
+   },
+   {
     "n": "Coral (Koralle) Bündel Charm",
     "u": "/products/coral-koralle-bundel-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597795/6391490164.jpg",
@@ -1073,6 +1092,12 @@
     "u": "/products/linda-die-schone-bundel-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569693/6391491232.jpg",
     "p": 35.0
+   },
+   {
+    "n": "Calor (Wärme) Bündel Ohrringe",
+    "u": "/products/calor-warme-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582919/6391611376.jpg",
+    "p": 55.0
    },
    {
     "n": "Brasa (Glut) Bündel Ohrringe",
@@ -1175,12 +1200,6 @@
     "u": "/products/sangria-bundel-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575260/6478750799.jpg",
     "p": 35.0
-   },
-   {
-    "n": "Calor (Wärme) Bündel Ohrringe",
-    "u": "/products/calor-warme-bundel-ohrringe",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582919/6391611376.jpg",
-    "p": 55.0
    }
   ]
  },
@@ -1245,24 +1264,6 @@
     "p": 35.0
    },
    {
-    "n": "Fiesta (Fest) Armband",
-    "u": "/products/fiesta-fest-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569704/6459278243.jpg",
-    "p": 50.0
-   },
-   {
-    "n": "Fiesta (Fest) Bündel Ohrringe",
-    "u": "/products/fiesta-fest-bundel-ohrringe",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582914/6391490248.jpg",
-    "p": 55.0
-   },
-   {
-    "n": "Fiesta (Fest) Bündel Charm",
-    "u": "/products/fiesta-fest-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582906/6391491134.jpg",
-    "p": 35.0
-   },
-   {
     "n": "Pura Vida (Pures Leben) Energie Armband",
     "u": "/products/pura-vida-pures-leben-energie-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879360320/6442488825.jpg",
@@ -1279,6 +1280,24 @@
     "u": "/products/pura-vida-pures-leben-bundel-ohrringe",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879360319/6442447981.jpg",
     "p": 55.0
+   },
+   {
+    "n": "Fiesta (Fest) Armband",
+    "u": "/products/fiesta-fest-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569704/6459278243.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Fiesta (Fest) Bündel Ohrringe",
+    "u": "/products/fiesta-fest-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582914/6391490248.jpg",
+    "p": 55.0
+   },
+   {
+    "n": "Fiesta (Fest) Bündel Charm",
+    "u": "/products/fiesta-fest-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582906/6391491134.jpg",
+    "p": 35.0
    },
    {
     "n": "Música (Musik) Armband",
@@ -1539,22 +1558,22 @@
     "p": 35.0
    },
    {
+    "n": "Samba Bündel Charm",
+    "u": "/products/samba-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577001/6479643305.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Caribe (Karibik) Armband",
+    "u": "/products/caribe-karibik-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574255/6478750621.jpg",
+    "p": 50.0
+   },
+   {
     "n": "Fantasía (Fantasie) Armband",
     "u": "/products/fantasia-fantasie-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879859757/6459269709.jpg",
     "p": 45.0
-   },
-   {
-    "n": "Tormenta (Sturm) Armband",
-    "u": "/products/turkis-silbermine-doppel-kristall-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876138202/6384701664.jpg",
-    "p": 45.0
-   },
-   {
-    "n": "Tormenta (Sturm) Bündel Charm",
-    "u": "/products/tormenta-sturm-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879207262/6435276669.jpg",
-    "p": 35.0
    },
    {
     "n": "Marea (Gezeiten) Armband",
@@ -1581,6 +1600,24 @@
     "p": 50.0
    },
    {
+    "n": "Mar (Meer) Kette",
+    "u": "/products/mar-meer-kette",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582931/6391997594.jpg",
+    "p": 125.0
+   },
+   {
+    "n": "Tormenta (Sturm) Armband",
+    "u": "/products/turkis-silbermine-doppel-kristall-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876138202/6384701664.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Tormenta (Sturm) Bündel Charm",
+    "u": "/products/tormenta-sturm-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879207262/6435276669.jpg",
+    "p": 35.0
+   },
+   {
     "n": "Gecko Ohrringe",
     "u": "/products/gecko-ohrringe",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/877567519/6404231745.jpg",
@@ -1602,18 +1639,6 @@
     "n": "Mojito Armband",
     "u": "/products/mojito-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582929/6459269715.jpg",
-    "p": 50.0
-   },
-   {
-    "n": "Samba Bündel Charm",
-    "u": "/products/samba-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577001/6479643305.jpg",
-    "p": 35.0
-   },
-   {
-    "n": "Caribe (Karibik) Armband",
-    "u": "/products/caribe-karibik-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574255/6478750621.jpg",
     "p": 50.0
    }
   ]
@@ -1783,6 +1808,12 @@
     "p": 125.0
    },
    {
+    "n": "Noche (Nacht) Armband",
+    "u": "/products/noche-nacht-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569702/6391611436.jpg",
+    "p": 45.0
+   },
+   {
     "n": "Gecko Ohrringe",
     "u": "/products/gecko-ohrringe",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/877567519/6404231745.jpg",
@@ -1799,12 +1830,6 @@
     "u": "/products/oasis-oase-bundel-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569694/6391535298.jpg",
     "p": 35.0
-   },
-   {
-    "n": "Noche (Nacht) Armband",
-    "u": "/products/noche-nacht-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569702/6391611436.jpg",
-    "p": 45.0
    }
   ]
  },
@@ -1831,6 +1856,24 @@
     "p": 35.0
    },
    {
+    "n": "Sangría Armband",
+    "u": "/products/sangria-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575259/6478750805.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Sangría Stab Ohrringe",
+    "u": "/products/sangria-stab-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577002/6478750811.jpg",
+    "p": 40.0
+   },
+   {
+    "n": "Sangría Bündel Charm",
+    "u": "/products/sangria-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575260/6478750799.jpg",
+    "p": 35.0
+   },
+   {
     "n": "Fuego (Feuer) Armband",
     "u": "/products/fuego-feuer-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574254/6478750615.jpg",
@@ -1853,24 +1896,6 @@
     "u": "/products/caribe-karibik-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574255/6478750621.jpg",
     "p": 50.0
-   },
-   {
-    "n": "Sangría Armband",
-    "u": "/products/sangria-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575259/6478750805.jpg",
-    "p": 50.0
-   },
-   {
-    "n": "Sangría Stab Ohrringe",
-    "u": "/products/sangria-stab-ohrringe",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577002/6478750811.jpg",
-    "p": 40.0
-   },
-   {
-    "n": "Sangría Bündel Charm",
-    "u": "/products/sangria-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575260/6478750799.jpg",
-    "p": 35.0
    }
   ]
  },
@@ -1911,6 +1936,12 @@
     "p": 50.0
    },
    {
+    "n": "Canarias Kristall Bündel Charm",
+    "u": "/products/canarias-kristall-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/753165895/5290320384.jpg",
+    "p": 35.0
+   },
+   {
     "n": "Marea (Gezeiten) Armband",
     "u": "/products/marea-gezeiten-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597811/6391626201.jpg",
@@ -1939,12 +1970,6 @@
     "u": "/products/nube-wolke-bundel-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582911/6391490200.jpg",
     "p": 35.0
-   },
-   {
-    "n": "Canarias Kristall Bündel Charm",
-    "u": "/products/canarias-kristall-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/753165895/5290320384.jpg",
-    "p": 35.0
    }
   ]
  },
@@ -1952,6 +1977,24 @@
   "zeile": "",
   "text": [],
   "stuecke": [
+   {
+    "n": "Sangría Armband",
+    "u": "/products/sangria-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575259/6478750805.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Sangría Stab Ohrringe",
+    "u": "/products/sangria-stab-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577002/6478750811.jpg",
+    "p": 40.0
+   },
+   {
+    "n": "Sangría Bündel Charm",
+    "u": "/products/sangria-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575260/6478750799.jpg",
+    "p": 35.0
+   },
    {
     "n": "Fiesta (Fest) Armband",
     "u": "/products/fiesta-fest-armband",
@@ -1999,24 +2042,6 @@
     "u": "/products/amiga-freundin-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/878872521/6426679297.jpg",
     "p": 45.0
-   },
-   {
-    "n": "Sangría Armband",
-    "u": "/products/sangria-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575259/6478750805.jpg",
-    "p": 50.0
-   },
-   {
-    "n": "Sangría Stab Ohrringe",
-    "u": "/products/sangria-stab-ohrringe",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577002/6478750811.jpg",
-    "p": 40.0
-   },
-   {
-    "n": "Sangría Bündel Charm",
-    "u": "/products/sangria-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575260/6478750799.jpg",
-    "p": 35.0
    }
   ]
  },
@@ -2063,6 +2088,18 @@
     "p": 40.0
    },
    {
+    "n": "Navidad (Weihnachten) Armband",
+    "u": "/products/navidad-weihnachten-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597813/6459271419.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Navidad (Weihnachten) Bündel Ohrringe",
+    "u": "/products/navidad-weihnachten-bundel-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582917/6391535320.jpg",
+    "p": 55.0
+   },
+   {
     "n": "Fiesta (Fest) Armband",
     "u": "/products/fiesta-fest-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569704/6459278243.jpg",
@@ -2079,18 +2116,6 @@
     "u": "/products/fiesta-fest-bundel-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582906/6391491134.jpg",
     "p": 35.0
-   },
-   {
-    "n": "Navidad (Weihnachten) Armband",
-    "u": "/products/navidad-weihnachten-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597813/6459271419.jpg",
-    "p": 50.0
-   },
-   {
-    "n": "Navidad (Weihnachten) Bündel Ohrringe",
-    "u": "/products/navidad-weihnachten-bundel-ohrringe",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582917/6391535320.jpg",
-    "p": 55.0
    },
    {
     "n": "Mojito Armband",
@@ -2211,6 +2236,12 @@
     "p": 40.0
    },
    {
+    "n": "Canarias Kristall Bündel Charm",
+    "u": "/products/canarias-kristall-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/753165895/5290320384.jpg",
+    "p": 35.0
+   },
+   {
     "n": "Brisa (Brise) Armband",
     "u": "/products/brisa-brise-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876597812/6459276363.jpg",
@@ -2221,12 +2252,6 @@
     "u": "/products/nube-wolke-bundel-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582911/6391490200.jpg",
     "p": 35.0
-   },
-   {
-    "n": "Canarias Kristall Bündel Charm",
-    "u": "/products/canarias-kristall-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/753165895/5290320384.jpg",
-    "p": 35.0
    }
   ]
  },
@@ -2234,24 +2259,6 @@
   "zeile": "",
   "text": [],
   "stuecke": [
-   {
-    "n": "Tormenta (Sturm) Armband",
-    "u": "/products/turkis-silbermine-doppel-kristall-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876138202/6384701664.jpg",
-    "p": 45.0
-   },
-   {
-    "n": "Tormenta (Sturm) Bündel Charm",
-    "u": "/products/tormenta-sturm-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879207262/6435276669.jpg",
-    "p": 35.0
-   },
-   {
-    "n": "Nube (Wolke) Bündel Charm",
-    "u": "/products/nube-wolke-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582911/6391490200.jpg",
-    "p": 35.0
-   },
    {
     "n": "Samba Bündel Charm",
     "u": "/products/samba-bundel-charm",
@@ -2263,6 +2270,24 @@
     "u": "/products/caribe-karibik-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574255/6478750621.jpg",
     "p": 50.0
+   },
+   {
+    "n": "Nube (Wolke) Bündel Charm",
+    "u": "/products/nube-wolke-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876582911/6391490200.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Tormenta (Sturm) Armband",
+    "u": "/products/turkis-silbermine-doppel-kristall-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876138202/6384701664.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Tormenta (Sturm) Bündel Charm",
+    "u": "/products/tormenta-sturm-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879207262/6435276669.jpg",
+    "p": 35.0
    }
   ]
  },
@@ -2345,6 +2370,12 @@
     "p": 55.0
    },
    {
+    "n": "Canarias Kristall Bündel Charm",
+    "u": "/products/canarias-kristall-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/753165895/5290320384.jpg",
+    "p": 35.0
+   },
+   {
     "n": "Beso (Kuss) Armband",
     "u": "/products/beso-kuss-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879859758/6454751037.jpg",
@@ -2373,12 +2404,6 @@
     "u": "/products/silencio-stille-bundel-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574256/6478750627.jpg",
     "p": 35.0
-   },
-   {
-    "n": "Canarias Kristall Bündel Charm",
-    "u": "/products/canarias-kristall-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/753165895/5290320384.jpg",
-    "p": 35.0
    }
   ]
  },
@@ -2396,6 +2421,12 @@
     "n": "Fantasía (Fantasie) Armband",
     "u": "/products/fantasia-fantasie-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879859757/6459269709.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Tormenta (Sturm) Armband",
+    "u": "/products/turkis-silbermine-doppel-kristall-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876138202/6384701664.jpg",
     "p": 45.0
    },
    {
@@ -2455,16 +2486,16 @@
     "p": 40.0
    },
    {
-    "n": "Glühende Lava - Kristall Bündel Charm",
-    "u": "/products/gluhende-lava-kristall-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/761366275/5338909894.jpg",
-    "p": 35.0
-   },
-   {
     "n": "Glühende Lava Twist Scheibe Charm",
     "u": "/products/gluhende-lava-twist-scheibe-charm",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/791010094/5292505282.jpg",
     "p": 45.0
+   },
+   {
+    "n": "Glühende Lava - Kristall Bündel Charm",
+    "u": "/products/gluhende-lava-kristall-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/761366275/5338909894.jpg",
+    "p": 35.0
    },
    {
     "n": "Isla (Insel) Armband",
@@ -2485,6 +2516,18 @@
     "p": 45.0
    },
    {
+    "n": "Sangría Armband",
+    "u": "/products/sangria-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575259/6478750805.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Sangría Stab Ohrringe",
+    "u": "/products/sangria-stab-ohrringe",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577002/6478750811.jpg",
+    "p": 40.0
+   },
+   {
     "n": "Vida (Leben) Armband",
     "u": "/products/vida-leben-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/877683603/6405099483.jpg",
@@ -2500,6 +2543,30 @@
     "n": "Fiesta (Fest) Armband",
     "u": "/products/fiesta-fest-armband",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/876569704/6459278243.jpg",
+    "p": 50.0
+   },
+   {
+    "n": "Fuego (Feuer) Armband",
+    "u": "/products/fuego-feuer-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574254/6478750615.jpg",
+    "p": 45.0
+   },
+   {
+    "n": "Fuego (Feuer) Bündel Charm",
+    "u": "/products/fuego-feuer-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575258/6478750351.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Samba Bündel Charm",
+    "u": "/products/samba-bundel-charm",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577001/6479643305.jpg",
+    "p": 35.0
+   },
+   {
+    "n": "Caribe (Karibik) Armband",
+    "u": "/products/caribe-karibik-armband",
+    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574255/6478750621.jpg",
     "p": 50.0
    },
    {
@@ -2530,42 +2597,6 @@
     "n": "Vulkanglas Gold Lava Armband - Klassik Design",
     "u": "/products/vulkanglas-gold-lava-armband-klassik-design",
     "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/879927953/6457986885.jpg",
-    "p": 40.0
-   },
-   {
-    "n": "Fuego (Feuer) Armband",
-    "u": "/products/fuego-feuer-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574254/6478750615.jpg",
-    "p": 45.0
-   },
-   {
-    "n": "Fuego (Feuer) Bündel Charm",
-    "u": "/products/fuego-feuer-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575258/6478750351.jpg",
-    "p": 35.0
-   },
-   {
-    "n": "Samba Bündel Charm",
-    "u": "/products/samba-bundel-charm",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577001/6479643305.jpg",
-    "p": 35.0
-   },
-   {
-    "n": "Caribe (Karibik) Armband",
-    "u": "/products/caribe-karibik-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880574255/6478750621.jpg",
-    "p": 50.0
-   },
-   {
-    "n": "Sangría Armband",
-    "u": "/products/sangria-armband",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880575259/6478750805.jpg",
-    "p": 50.0
-   },
-   {
-    "n": "Sangría Stab Ohrringe",
-    "u": "/products/sangria-stab-ohrringe",
-    "b": "https://d2j6dbq0eux0bg.cloudfront.net/images/63002147/products/880577002/6478750811.jpg",
     "p": 40.0
    }
   ]
@@ -2796,11 +2827,15 @@
 
     var liste = $("stuecke");
     liste.textContent = "";
-    var stuecke = daten.stuecke || [];
+    var gross = GROSS[tag] || [];
+    var vorn = gross.map(function (u) { return (daten.stuecke || []).filter(function (s) { return s.u === u; })[0]; }).filter(Boolean);
+    var stuecke = vorn.concat((daten.stuecke || []).filter(function (s) { return gross.indexOf(s.u) < 0; }));
+    var zuerst = ZUERST + vorn.length;
     $("inhaltUeber").textContent = "Schmuckstücke mit " + name;
     stuecke.forEach(function (s, i) {
       var li = document.createElement("li");
-      if (i >= ZUERST) li.hidden = true;
+      if (i < vorn.length) li.className = "gross";
+      if (i >= zuerst) li.hidden = true;
       var a = document.createElement("a");
       a.href = SHOP + s.u; a.target = "_top";
       var bild = document.createElement("div"); bild.className = "bild";
@@ -2821,7 +2856,7 @@
     }
 
     var mehr = $("mehr");
-    mehr.hidden = stuecke.length <= ZUERST;
+    mehr.hidden = stuecke.length <= zuerst;
     mehr.textContent = "Alle " + stuecke.length + " Stücke zeigen";
 
     $("inhalt").hidden = false;
