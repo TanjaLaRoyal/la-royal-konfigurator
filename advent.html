@@ -2915,6 +2915,7 @@
       return;
     }
     $("hinweis").textContent = "";
+    melden({ was: "tuerchen", tag: tag });
     var warZu = !b.classList.contains("offen");
     b.classList.add("offen");
     if (warZu) funken(b);
@@ -2963,6 +2964,7 @@
       if (i >= zuerst) li.hidden = true;
       var a = document.createElement("a");
       a.href = SHOP + s.u; a.target = "_top";
+      produktKlick(a, tag, s.n);
       var bild = document.createElement("div"); bild.className = "bild";
       var img = document.createElement("img");
       img.src = s.b; img.alt = s.n; img.loading = "lazy";
@@ -3073,6 +3075,28 @@
     window.addEventListener("load", hoeheMelden);
     setTimeout(hoeheMelden, 250);
     setTimeout(hoeheMelden, 1200);
+  }
+
+  /* ---------- Zählen: Türchen und Klicks auf Schmuckstücke an den Shop melden ----------
+     Der Kalender zählt nicht selbst. Er meldet dem Shop „Türchen geöffnet“ und
+     „Schmuckstück angeklickt“; der Einbau-Code gibt das an Google Analytics weiter.
+     Ohne Einbau (direkte Adresse auf GitHub) wird nichts gemeldet. */
+  function melden(d) {
+    if (!eingebettet) return;
+    d.funkelAdvent = "zaehlen";
+    try { window.parent.postMessage(d, "*"); } catch (e) {}
+  }
+
+  function produktKlick(a, tag, name) {
+    a.addEventListener("click", function (e) {
+      melden({ was: "produkt", tag: tag, produkt: name });
+      // Neuer Tab (Cmd/Strg, Mitteltaste) oder ohne Shop: normal weiter.
+      if (!eingebettet || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      // Kurz warten, damit der Shop die Meldung noch absenden kann, dann zum Produkt.
+      e.preventDefault();
+      var ziel = a.href;
+      setTimeout(function () { window.open(ziel, "_top"); }, 250);
+    });
   }
 })();
 </script>
