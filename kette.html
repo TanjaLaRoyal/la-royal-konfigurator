@@ -1514,7 +1514,13 @@ window.addEventListener('message', e => {
   if (!d || d.typ !== 'lr-zeichnen') return;
   const antwort = { typ: 'lr-bild', id: d.id };
   const vorher = JSON.parse(JSON.stringify(state));
+  const farbZahl = COLORS.length;
   try {
+    // Ausgelaufene Farben schickt die Making-Übersicht mit (d.farben). Sie kommen nur für dieses Bild
+    // in die Liste und sind danach wieder weg; Kundinnen sehen und wählen sie nie.
+    (Array.isArray(d.farben) ? d.farben : []).forEach(f => {
+      if (f && f.name && f.hex && !COLORS.some(c => c.name === f.name)) COLORS.push(f);
+    });
     Object.assign(state, JSON.parse(JSON.stringify(LR_START)));
     lrSetze(lrLeseText(d.text));
     lrZeichne();
@@ -1524,6 +1530,7 @@ window.addEventListener('message', e => {
   } catch (err) {
     antwort.fehler = String((err && err.message) || err);
   }
+  COLORS.length = farbZahl;
   Object.keys(state).forEach(k => delete state[k]);
   Object.assign(state, vorher);
   try { lrZeichne(); } catch (_) {}
