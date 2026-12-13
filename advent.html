@@ -275,6 +275,10 @@
   .inhalt .zeile { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 18px; color: var(--akzent, var(--rot)); margin: 0 0 14px; text-wrap: balance; }
   .inhalt .text { max-width: 54ch; margin: 0 auto; font-size: 15px; text-wrap: pretty; }
   .inhalt .text p { margin: 0 0 10px; }
+  .inhalt .heft { margin: 14px auto 4px; text-align: center; }
+  .inhalt .heft a { display: inline-block; text-decoration: none; color: inherit; }
+  .inhalt .heft img { display: block; width: 220px; max-width: 70%; margin: 0 auto 8px; border: 1px solid #d8d8d8; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+  .inhalt .heft span { font-size: 14px; font-weight: 700; }
   .inhalt .trenner { color: var(--akzent, var(--gold-2)); letter-spacing: .6em; padding-left: .6em; margin: 16px 0 6px; font-size: 13px; }
   .inhalt .ueber { font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; margin: 0 0 16px; }
 
@@ -393,6 +397,7 @@
     <h2 id="inhaltName"></h2>
     <p class="zeile" id="inhaltZeile"></p>
     <div class="text" id="inhaltText"></div>
+    <div class="heft" id="inhaltHeft" hidden></div>
     <div class="trenner" aria-hidden="true">✦✦✦</div>
     <p class="ueber" id="inhaltUeber"></p>
     <ul class="stuecke" id="stuecke"></ul>
@@ -432,6 +437,8 @@
   var JAHR = 2026;
   var SHOP = "https://laroyallanzarote.com";
   var ZUERST = 8;                       // so viele Stücke zeigt ein Türchen sofort
+  // Funkelmagazin unter dem Text eines Türchens: Cover mit Schild „Heft durchblättern“, öffnet das Heft in neuem Tab
+  var HEFT = { 13: { url: "https://lanzaroteherz.com/magazin/heft.html?heft=smaragd-ab", bild: "https://lanzaroteherz.com/magazin/hefte/04-smaragd-ab-blaettern.jpg", text: "Funkelmagazin Smaragd AB durchblättern" } };
 
   /* ---------- Die 24 Türchen: Tag, Kristallfarbe, Hexcode ---------- */
   var TUERCHEN = [
@@ -2944,6 +2951,18 @@
     (daten.text || []).forEach(function (absatz) {
       var p = document.createElement("p"); p.textContent = absatz; text.appendChild(p);
     });
+
+    var heft = $("inhaltHeft");
+    heft.textContent = "";
+    heft.hidden = !HEFT[tag];
+    if (HEFT[tag]) {
+      var ha = document.createElement("a");
+      ha.href = HEFT[tag].url; ha.target = "_blank"; ha.rel = "noopener";
+      ha.addEventListener("click", function () { melden({ was: "produkt", tag: tag, produkt: "Funkelmagazin" }); });
+      var hi = document.createElement("img"); hi.src = HEFT[tag].bild; hi.alt = HEFT[tag].text; hi.loading = "lazy";
+      var hs = document.createElement("span"); hs.textContent = "Das Funkelmagazin zu " + name;
+      ha.appendChild(hi); ha.appendChild(hs); heft.appendChild(ha);
+    }
 
     karteFaerben(hex);
     var k = $("inhaltKristall");
