@@ -169,29 +169,15 @@ body { background: transparent; color: var(--text); font-family: 'Jost', sans-se
       </div>
     </div>
 
-    <div class="section" id="oese-section" style="display:none">
-      <div class="section-label" id="oese-section-label">3 · Charmhalteröse</div>
-      <div class="design-options">
-        <button class="design-btn oese-btn" data-oese="mit" onclick="setOese('mit')">
-          <span class="design-btn-name">Mit Charmhalteröse</span>
-          <span class="design-btn-desc">In der Mitte sitzt eine Öse mit Ring, daran hängst du deine Charms</span>
-        </button>
-        <button class="design-btn oese-btn" data-oese="ohne" onclick="setOese('ohne')">
-          <span class="design-btn-name">Ohne Charmhalteröse</span>
-          <span class="design-btn-desc">Die Perlen laufen rundherum durch</span>
-        </button>
-      </div>
-    </div>
-
     <div class="section" id="laenge-section" style="display:none">
-      <div class="section-label" id="laenge-section-label">4 · Länge wählen</div>
+      <div class="section-label" id="laenge-section-label">3 · Länge wählen</div>
       <!-- Hinweis Verlängerungskettchen, verschwindet nach der Wahl (Tanja 25.10.2026) -->
       <p class="laenge-hinweis" id="laenge-hinweis">An jeder Kette ist zusätzlich ein Verlängerungskettchen von 4&nbsp;cm, so kannst du sie bis zu 4&nbsp;cm länger tragen.</p>
       <div class="design-options" id="laenge-options"></div>
     </div>
 
     <div class="section" id="lava-section" style="display:none">
-      <div class="section-label" id="lava-section-label">5 · Lava</div>
+      <div class="section-label" id="lava-section-label">4 · Lava</div>
       <div class="metal-options">
         <button class="metal-btn lava-btn" data-wahl="Schwarz" onclick="setLava('Schwarz')">
           <span class="metal-swatch schwarz"></span> Schwarz
@@ -209,7 +195,7 @@ body { background: transparent; color: var(--text); font-family: 'Jost', sans-se
     </div>
 
     <div class="section" id="count-section" style="display:none">
-      <div class="section-label" id="count-section-label">6 · Wie viele Kristallfarben?</div>
+      <div class="section-label" id="count-section-label">5 · Wie viele Kristallfarben?</div>
       <div class="count-options" id="count-options"></div>
     </div>
 
@@ -822,7 +808,8 @@ const LEER = '';   // noch keine Farbe gewählt: die Zeichnung zeigt grau
 METALL.Grau = { hex: '#c8c8c8', shimmer: '#e4e4e4' };
 
 // Preise nach dem Handbuch Kettenkalkulation (24.10.2026): Doppelkristall, Energie, Abwechselnd;
-// Pur je 20 € mehr; "Lava durch Kristalle ersetzen" + 20 €. Charmhalteröse und "Keine Platzhalter Perlen" kostenlos.
+// Pur je 20 € mehr; "Lava durch Kristalle ersetzen" + 20 €. "Keine Platzhalter Perlen" kostenlos.
+// Seit 19.12.2026: alle Preise 25 € niedriger, Ketten nur noch ohne Charmhalteröse (Tanjas Entscheidung).
 const LAENGEN = [
   { cm: 38, name: 'kurz' },
   { cm: 45, name: 'klassisch' },
@@ -830,7 +817,7 @@ const LAENGEN = [
   { cm: 60, name: 'lang' },
   { cm: 70, name: 'extra lang' },
 ];
-const PREIS = { 38: 105, 45: 120, 52: 135, 60: 150, 70: 170 };
+const PREIS = { 38: 80, 45: 95, 52: 110, 60: 125, 70: 145 };
 const AUFPREIS_PUR = 20, AUFPREIS_LAVA = 20;
 
 const COUNTS = { dk: [1, 2, 4], energie: [1, 2, 3], abwechselnd: [1, 2, 3, 4, 5], pur: [1, 2, 3, 4, 5] };
@@ -857,7 +844,7 @@ const BESTELLSEITEN = {
 const state = {
   design: null,
   metal:  null,
-  oese:   null,          // 'mit' | 'ohne'
+  oese:   null,          // keine Wahl mehr (19.12.2026); nur gesetzt, wenn eine ältere Bestellung gezeichnet wird ('mit' | 'ohne')
   laenge: null,          // 38 | 45 | 52 | 60 | 70
   count:  null,
   slots:  [],
@@ -912,8 +899,7 @@ function zeichnen() {
 function aufdecken() {
   const zeigen = (id, ja) => { if (ja) document.getElementById(id).style.display = 'block'; };
   zeigen('metal-section',  !!state.design);
-  zeigen('oese-section',   !!state.metal);
-  zeigen('laenge-section', !!state.oese);
+  zeigen('laenge-section', !!state.metal);
   zeigen('lava-section',   !!state.laenge && hatLava());
   zeigen('count-section',  !!state.laenge && lavaFertig());
   if (!hatLava()) document.getElementById('lava-section').style.display = 'none';
@@ -960,13 +946,6 @@ function setDesign(design, btn) {
 function setMetal(metal, btn) {
   state.metal = metal;
   document.querySelectorAll('#metal-section .metal-btn').forEach(b => b.classList.toggle('active', b === btn));
-  aufdecken();
-  zeichnen();
-}
-
-function setOese(wert) {
-  state.oese = wert;
-  document.querySelectorAll('.oese-btn').forEach(b => b.classList.toggle('active', b.dataset.oese === wert));
   aufdecken();
   zeichnen();
 }
@@ -1145,7 +1124,7 @@ function extrasComplete() {
 function farbenKomplett() { return !!state.count && state.slots.length === state.count && state.slots.every(Boolean); }
 
 function isReady() {
-  return !!(state.design && state.metal && state.oese && state.laenge && lavaFertig() && farbenKomplett() && extrasComplete());
+  return !!(state.design && state.metal && state.laenge && lavaFertig() && farbenKomplett() && extrasComplete());
 }
 
 // ---- Texte ----
@@ -1163,7 +1142,8 @@ function energieFarbe(pos) {
   return state.slots[i] || '';
 }
 
-// Bestelltext (Konzept 24.10.2026): Design / Länge / Farben / Edelstahl / Charmhalteröse / Extra / Preis
+// Bestelltext (Konzept 24.10.2026): Design / Länge / Farben / Edelstahl / Extra / Preis
+// Die Zeile "Charmhalteröse:" gibt es nur noch, wenn eine ältere Bestellung sie hatte (Zeichnen auf Anfrage).
 function buildSummary() {
   const kopf = `${DESIGN_NAMEN[state.design]} Kette\nLänge: ${state.laenge} cm`;
   let farben;
@@ -1174,7 +1154,7 @@ function buildSummary() {
   const extras = extraZeilen();
   // Zeile "Lava:" nur bei Metall-Lava; ohne Zeile ist die Lava schwarz (so bleiben ältere Bestelltexte gleich)
   const lava = hatLava() && istMetallLava(state.lava) ? [`Lava: ${state.lava}`] : [];
-  return [kopf, farben, `Edelstahl: ${state.metal}`, ...lava, `Charmhalteröse: ${state.oese}`, ...extras, `Preis: ${preis()} €`].join('\n');
+  return [kopf, farben, `Edelstahl: ${state.metal}`, ...lava, ...(state.oese ? [`Charmhalteröse: ${state.oese}`] : []), ...extras, `Preis: ${preis()} €`].join('\n');
 }
 
 // Zeile unter der Kette: die ganze Auswahl, so wie sie bestellt wird
@@ -1190,7 +1170,7 @@ function updateLabel() {
     else teile.push(...[...new Set(state.slots)]);
     teile.push(state.metal);
     if (hatLava() && istMetallLava(state.lava)) teile.push(`Lava ${state.lava}`);
-    teile.push(state.oese === 'mit' ? 'mit Charmhalteröse' : 'ohne Charmhalteröse');
+    if (state.oese === 'mit') teile.push('mit Charmhalteröse');
     if (state.lavaReplace && hatExtras()) teile.push(`Kristalle statt Lava: ${state.lavaColor}`);
     if (ohnePlatzhalterAktiv()) teile.push('ohne Platzhalter Perlen');
     label.textContent = teile.join(' · ');
@@ -1205,12 +1185,12 @@ function updateLabel() {
 }
 
 function stepLabels() {
-  const s = ['Design', 'Edelstahl', 'Öse', 'Länge', ...(hatLava() ? ['Lava'] : []), 'Farb-Anzahl', 'Farben'];
+  const s = ['Design', 'Edelstahl', 'Länge', ...(hatLava() ? ['Lava'] : []), 'Farb-Anzahl', 'Farben'];
   if (state.design !== 'pur') s.push('Funkel-Wünsche');
   return s;
 }
 function stepDone() {
-  const d = [!!state.design, !!state.metal, !!state.oese, !!state.laenge, ...(hatLava() ? [!!state.lava] : []), !!state.count, farbenKomplett()];
+  const d = [!!state.design, !!state.metal, !!state.laenge, ...(hatLava() ? [!!state.lava] : []), !!state.count, farbenKomplett()];
   if (state.design !== 'pur') d.push(!!state.design && extrasComplete());
   return d;
 }
@@ -1389,7 +1369,6 @@ function HEADING_WERTE() {
   return [
     ['design-section-label', state.design ? DESIGN_NAMEN[state.design] : null],
     ['metal-section-label', state.metal],
-    ['oese-section-label', state.oese],
     ['laenge-section-label', state.laenge ? `${state.laenge} cm · ${preis()} €` : null],
     ['lava-section-label', hatLava() ? state.lava : null],
     ['count-section-label', state.count ? COUNT_NAMEN[state.design][state.count] : null],
@@ -1422,7 +1401,6 @@ function STAND_ZEILEN() {
   const z = [
     ['Design', W['design-section-label']],
     ['Edelstahl', W['metal-section-label']],
-    ['Charmhalteröse', W['oese-section-label']],
     ['Länge', W['laenge-section-label']],
     ...(hatLava() ? [['Lava', W['lava-section-label']]] : []),
     ['Farb-Anzahl', W['count-section-label']],
@@ -1544,7 +1522,7 @@ function lrSetze(f) {
   state.design = d;
   state.laenge = parseInt(f['Länge'], 10) || null;
   state.metal  = f.Edelstahl || null;
-  state.oese   = f['Charmhalteröse'] || 'ohne';
+  state.oese   = f['Charmhalteröse'] || null;
   state.lava   = f.Lava || (d !== 'pur' && LAVA_KUPFER_VERFUEGBAR ? 'Schwarz' : null);
   if (d === 'energie') Object.assign(state, lrEnergie(f.pos || {}));
   else { state.slots = d === 'dk' ? (f.liste || []) : f.nummern; state.count = state.slots.length; }
