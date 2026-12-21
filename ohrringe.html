@@ -195,6 +195,16 @@ header { text-align: center; margin-bottom: 36px; }
       <button class="count-btn" id="count-btn-lava" onclick="setCount(3, this)" style="display:none">3 Farben + Lava</button>
       <button class="count-btn" onclick="setCount(4, this)">Vierfarbig</button>
     </div>
+    <!-- Lava-Wahl bei Bündel "3 Farben + Lava" (seit 21.12.2026, wie im Bündel Charm) -->
+    <div id="lava-block" style="display:none; margin-top:18px;">
+      <div class="slot-label">Lava</div>
+      <div class="option-row" id="lava-row-buendel">
+        <button class="option-btn" onclick="setLava('Schwarz', this)"><span class="metal-swatch schwarz"></span> Schwarz</button>
+        <button class="option-btn" data-lava="Gold" onclick="setLava('Gold', this)"><span class="metal-swatch lava-gold"></span> Gold</button>
+        <button class="option-btn" data-lava="Silber" onclick="setLava('Silber', this)"><span class="metal-swatch lava-silber"></span> Silber</button>
+        <button class="option-btn" data-lava="Helles Kupfer" onclick="setLava('Helles Kupfer', this)"><span class="metal-swatch kupfer"></span> Helles Kupfer</button>
+      </div>
+    </div>
   </div>
 
   <!-- 5: Anordnung (nur Bündel, mehrfarbig) -->
@@ -291,7 +301,7 @@ function istMetallLava(l) { return !!l && l !== 'Schwarz'; }
 
 const state = {
   design: null,   // 'kristall' | 'buendel'
-  lava:   null,   // 'Schwarz' | 'Helles Kupfer' (nur Stab Ohrringe)
+  lava:   null,   // 'Schwarz' | 'Gold' | 'Silber' | 'Helles Kupfer' (Stab Ohrringe und Bündel "3 Farben + Lava")
   metal:  null,
   clasp:  null,
   count:  null,
@@ -321,7 +331,8 @@ function getCrystalAt(pos, total) {
   } else if (state.count === 3) {
     // Bündel "3 Farben + Lava" (seit 04.11.2026, wie im Bündel Charm): zwei Lavaperlen fest,
     // Mix: Lava auf Perle 1 und 5; Farbverlauf: Lava auf Perle 1 und 2, dann je zwei Perlen pro Farbe
-    if (!state.mode) return EMPTY;
+    // Sobald die Lava-Farbe gewählt ist, die Lavaperlen schon zeigen (Mix-Plätze), auch vor der Anordnung
+    if (!state.mode) return (state.lava && (pos === 0 || pos === 4)) ? LAVA : EMPTY;
     if (state.mode === 'verlauf') {
       if (pos === 0 || pos === 1) return LAVA;
       slotIdx = Math.floor((pos - 2) / 2);
@@ -613,7 +624,7 @@ function drawBuendel(ctx, cx, oeseY, mc, kristall) {
     ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.ellipse(ax + dx * 1.6, ay + dy * 1.6, 2.1, 3.7, -t, 0, Math.PI * 2); ctx.stroke();     // ovale Schlaufe
     drawSphere(ctx, bx + dx * (R + 2.3), by + dy * (R + 2.3), 2.9, mc.hex, mc.shimmer, 0.75);                  // Kugel am Stiftende
-    if (c.shape === 'lava') drawLava(ctx, bx, by, R);
+    if (c.shape === 'lava') (istMetallLava(state.lava) ? drawLavaMetall : drawLava)(ctx, bx, by, R, state.lava);
     else if (c.shape === 'bicone') drawBiconeSeite(ctx, bx, by, R, c, t);
     else drawSphere(ctx, bx, by, R, c.hex, c.shimmer, 0.65, c.stop);
   });
@@ -693,7 +704,7 @@ function setDesign(design, btn) {
   btn.classList.add('active');
   // Edelstahl, Verschluss und Farb-Anzahl erscheinen erst mit dem Design (seit 14.10.2026, wie im Wunscharmband)
   ['metal-section', 'clasp-section', 'count-section'].forEach(id => document.getElementById(id).style.display = 'block');
-  // Lava-Wahl nur bei Stab Ohrringe (Bündel hat keine Lavaperle)
+  // Schritt "Lava" nur bei Stab Ohrringen; beim Bündel sitzt die Lava-Wahl unter "3 Farben + Lava"
   if (LAVA_KUPFER_VERFUEGBAR) {
     document.getElementById('lava-section').style.display = design === 'kristall' ? 'block' : 'none';
   }
@@ -706,9 +717,17 @@ function setDesign(design, btn) {
     document.getElementById('mode-section').style.display = 'none';
     document.getElementById('color-section').style.display = 'none';
   }
+  zeigeLavaBlock();
   if (state.count) zeigeFarben();
   zeigeExtras();
   drawEarrings();
+}
+
+// Lava-Wahl beim Bündel: nur bei "3 Farben + Lava" und solange es eine Metall-Lava gibt (wie im Bündel Charm)
+function buendelMitLava() { return state.design === 'buendel' && state.count === 3; }
+function zeigeLavaBlock() {
+  const b = document.getElementById('lava-block');
+  if (b) b.style.display = (LAVA_KUPFER_VERFUEGBAR && buendelMitLava()) ? 'block' : 'none';
 }
 
 // Extra Funkel-Wünsche nur bei Stab Ohrringen, erst wenn die Farben gewählt sind (wie im Wunscharmband)
@@ -768,8 +787,9 @@ function updateMetalButtons() {
 
 function setLava(lava, btn) {
   state.lava = lava;
-  document.querySelectorAll('#lava-row .option-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  // Stab-Schritt und Bündel-Block zeigen dieselbe Wahl, damit sie beim Design-Wechsel stehen bleibt
+  document.querySelectorAll('#lava-row .option-btn, #lava-row-buendel .option-btn').forEach(b =>
+    b.classList.toggle('active', b.getAttribute('onclick').includes("'" + lava + "'")));
   // Bei Metall-Lava gibt es nichts zu ersetzen: "Lava durch Kristalle ersetzen" gesperrt (wie im Wunscharmband)
   if (istMetallLava(lava) && state.extra === 'lava') setExtra(false);
   sperreLavaErsatz();
@@ -781,7 +801,7 @@ function sperreLavaErsatz() {
 }
 
 function lavaComplete() {
-  return !LAVA_KUPFER_VERFUEGBAR || state.design !== 'kristall' || !!state.lava;
+  return !LAVA_KUPFER_VERFUEGBAR || !(state.design === 'kristall' || buendelMitLava()) || !!state.lava;
 }
 
 function setMetal(metal, btn) {
@@ -804,6 +824,7 @@ function setCount(n, btn) {
   state.slots = Array.from({ length: n }, (_, i) => state.slots[i] || null);
   document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  zeigeLavaBlock();
   zeigeFarben();
   drawEarrings();
 }
@@ -893,7 +914,7 @@ function updateLabel() {
     const claspName = state.clasp === 'haken' ? 'Ohrhaken' : 'Klapp-Verschluss';
     const designName = state.design === 'buendel' ? 'Bündel Ohrringe' : 'Stab Ohrringe';
     const lavaStr = state.design === 'kristall' && istMetallLava(state.lava) ? ` · Lava ${state.lava}` : '';
-    const lavaFix = state.design === 'buendel' && state.count === 3 ? ' · Lava' : '';
+    const lavaFix = buendelMitLava() ? ' · Lava' + (istMetallLava(state.lava) ? ' ' + state.lava : '') : '';
     const ersatz  = state.design === 'kristall' && state.extra === 'lava' ? ` · Kristalle statt Lava: ${state.lavaColor}` : '';
     label.textContent = `${designName} · ${colorStr}${lavaFix} · ${state.metal}${lavaStr}${ersatz} · ${claspName}`;
     label.className = 'preview-label filled';
@@ -962,7 +983,7 @@ function buildSummary() {
     ? `\nAnordnung: ${v ? 'Farbverlauf' : 'Mix'}`
     : '';
   const price = state.design === 'buendel' ? '55 €' : '40 €';   // Bündel seit 04.11.2026 55 € (vorher 50 €)
-  const lavaLine = LAVA_KUPFER_VERFUEGBAR && state.design === 'kristall' && state.lava ? `\nLava: ${state.lava}` : '';
+  const lavaLine = LAVA_KUPFER_VERFUEGBAR && (state.design === 'kristall' || buendelMitLava()) && state.lava ? `\nLava: ${state.lava}` : '';
   // Stab: Extra Funkel-Wünsche wie im Wunscharmband, Kristall statt Lava ohne Aufpreis (seit 04.11.2026)
   const extraLine = state.design !== 'kristall' ? ''
     : state.extra === 'lava' ? `\nExtra: Lava durch Kristalle ersetzen – ${state.lavaColor}` : '\nKeine extra Funkel-Wünsche';
@@ -1075,11 +1096,12 @@ function copyText() {
 
 
 function applyLavaSwitch() {
-  document.querySelectorAll('#lava-row .option-btn[data-lava]').forEach(b => {
+  document.querySelectorAll('#lava-row .option-btn[data-lava], #lava-row-buendel .option-btn[data-lava]').forEach(b => {
     if (!LAVA_METALL[b.dataset.lava] || !LAVA_METALL[b.dataset.lava].verfuegbar) b.remove();
   });
   if (LAVA_KUPFER_VERFUEGBAR) return;
   document.getElementById('lava-section').remove();
+  document.getElementById('lava-block').remove();
   document.querySelectorAll('.section-label[data-nr]').forEach(el => {
     el.textContent = el.textContent.replace(/^(\d+)/, n => String(Number(n) - 1));
   });
@@ -1088,10 +1110,11 @@ applyLavaSwitch();
 
 // Fortschrittsbalken (seit 14.10.2026): nur die Schritte, die es im gewählten Design gibt.
 // Lava nur bei Stab Ohrringen, Anordnung nur bei Bündel Ohrringen mit mehr als einer Farbe.
+// Bündel "3 Farben + Lava": Farb-Anzahl gilt erst als erledigt, wenn auch die Lava-Farbe gewählt ist (wie im Charm).
 function schritte() {
   const s = [['Design', !!state.design]];
   if (LAVA_KUPFER_VERFUEGBAR && state.design === 'kristall') s.push(['Lava', !!state.lava]);
-  s.push(['Edelstahl', !!state.metal], ['Verschluss', !!state.clasp], ['Farb-Anzahl', !!state.count]);
+  s.push(['Edelstahl', !!state.metal], ['Verschluss', !!state.clasp], ['Farb-Anzahl', !!state.count && (!buendelMitLava() || lavaComplete())]);
   if (state.design === 'buendel' && state.count !== 1) s.push(['Anordnung', !!state.mode]);
   s.push(['Farben', !!state.count && state.slots.filter(Boolean).length === state.count]);
   if (state.design === 'kristall') s.push(['Extras', extrasComplete() && !!state.extra]);
@@ -1167,12 +1190,15 @@ function updateHeadings() {
 }
 
 function HEADING_WERTE() {
+  // Bündel "3 Farben + Lava" gilt erst als erledigt, wenn auch die Lava-Farbe gewählt ist (wie im Charm)
+  let count = countWert();
+  if (count && buendelMitLava()) count = lavaComplete() ? count + (state.lava && LAVA_KUPFER_VERFUEGBAR ? ' · ' + state.lava : '') : null;
   return [
     ['design-section-label', state.design ? (state.design === 'buendel' ? 'Bündel Ohrringe' : 'Stab Ohrringe') : null],
     ['lava-section-label', state.lava],
     ['metal-section-label', state.metal],
     ['clasp-section-label', state.clasp ? (state.clasp === 'haken' ? 'Ohrhaken' : 'Klapp-Verschluss') : null],
-    ['count-section-label', countWert()],
+    ['count-section-label', count],
     ['mode-section-label', (state.mode && state.count > 1 && state.design === 'buendel') ? (state.mode === 'verlauf' ? 'Farbverlauf' : 'Mix') : null],
     ['color-section-label', farbenWert()],
     ['extras-section-label', extrasWert()],
@@ -1193,6 +1219,7 @@ function STAND_ZEILEN() {
     ['Edelstahl', W['metal-section-label']],
     ['Verschluss', W['clasp-section-label']],
     ['Farb-Anzahl', countWert()],
+    ...(LAVA_KUPFER_VERFUEGBAR && buendelMitLava() ? [['Lava', state.lava]] : []),   // Lava steht bei "3 Farben + Lava" in einer eigenen Zeile
     ...(state.design === 'buendel' && state.count !== 1 ? [['Anordnung', W['mode-section-label']]] : []),
     ['Farben', W['color-section-label']],
     ...(state.design === 'kristall' ? [['Extras', W['extras-section-label']]] : []),
