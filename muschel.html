@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>La Royal – Sternschnuppen Ohrringe</title>
+<title>La Royal – Engelsflügel Ohrringe</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -95,12 +95,12 @@ body { background: transparent; color: var(--text); font-family: 'Jost', sans-se
 <body>
 
 <div style="width:48px; height:1px; background:#a8843f; margin:60px auto 16px;"></div>
-<h2 class="seiten-titel">Sternschnuppen Ohrringe</h2>
+<h2 class="seiten-titel">Engelsflügel Ohrringe</h2>
 
 <div class="card">
 
   <div class="earring-wrap">
-    <canvas id="earring-canvas" width="900" height="780" style="width:300px;height:260px;"></canvas>
+    <canvas id="earring-canvas" width="900" height="888" style="width:300px;height:296px;"></canvas>
     <div class="preview-label" id="preview-label">Wähle Edelstahl, Verschluss und Farben – die Ohrringe füllen sich.</div>
     <div class="save-row" id="save-row">
       <button type="button" class="save-btn" id="btn-speichern" onclick="bildSpeichern()">
@@ -158,7 +158,7 @@ body { background: transparent; color: var(--text); font-family: 'Jost', sans-se
       <div class="summary-text" id="summary-text"></div>
     </div>
     <button class="copy-btn" id="copy-btn" onclick="copyText()" title="Auswahl kopieren" aria-label="Auswahl kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
-    <a class="order-btn" id="order-btn" href="https://laroyallanzarote.com/products/sternschnuppen-ohrringe-wunschanfertigung" target="_top" style="margin-top:18px">Jetzt bestellen</a>
+    <a class="order-btn" id="order-btn" href="https://laroyallanzarote.com/products/engelsflugel-ohrringe-wunschanfertigung" target="_top" style="margin-top:18px">Jetzt bestellen</a>
     <p class="order-hint">Im nächsten Schritt legst du deine Ohrringe in den Warenkorb.</p>
   </div>
 
@@ -384,7 +384,129 @@ function drawRing(ctx, cx, topY, mc) {
   return topY + 8;
 }
 
-// ── Stern-Anhänger ───────────────────────────────────────────
+// ── Engelflügel-Anhänger ─────────────────────────────────────
+// Durchbrochener Flügel mit Herz oben, vom Foto des echten Anhängers abgenommen
+// (Punkte in Bildpunkten der Vorlage, 1165 Bildpunkte = 20 mm Länge). In echt
+// 20 mm lang und 7 mm breit (Perlen 6 mm = Radius 10). Beide Ohrringe zeigen in
+// dieselbe Richtung (die Anhänger sind nicht gespiegelt).
+const FLUEGEL_L = 72;
+const FL_KX = .046, FL_KY = .0575, FL_X0 = 430, FL_Y0 = 30, FL_OBEN = 4.4;
+const FL_UMRISS = [[300,60],[215,130],[160,220],[135,330],[148,450],[188,570],[232,690],[263,800],[280,900],[286,1000],[277,1100],[272,1165],[300,1195],[370,1182],[445,1105],[440,1062],[505,1025],[548,965],[540,930],[596,862],[608,805],[592,772],[640,692],[646,640],[620,598],[662,520],[654,450],[622,420],[656,340],[620,250],[575,150],[500,70],[400,40]];
+const FL_LOECHER = [
+  [[212,300],[240,350],[268,430],[262,470],[240,440],[218,370]],
+  [[272,300],[300,345],[320,415],[300,385],[280,340]],
+  [[375,350],[410,360],[450,420],[440,445],[400,410]],
+  [[450,255],[480,270],[520,340],[515,385],[480,350]],
+  [[512,120],[560,190],[575,230],[540,200]],
+  [[550,285],[600,330],[610,395],[575,380]],
+  [[285,520],[305,530],[340,640],[335,690],[305,650],[280,560]],
+  [[335,450],[360,470],[400,560],[390,595],[355,540]],
+  [[520,450],[560,440],[600,500],[590,540],[545,500]],
+  [[480,555],[520,560],[600,650],[590,685],[530,640]],
+  [[450,645],[480,650],[575,770],[560,805],[500,740]],
+  [[345,760],[360,770],[390,900],[385,1000],[370,1005],[360,900]],
+  [[400,700],[420,705],[480,880],[475,940],[455,930],[420,800]],
+];
+const FL_LOCH_GROESSE = 1.16;           // Löcher einen Hauch grösser als auf dem Foto abgenommen
+const FL_LOECHER_G = FL_LOECHER.map(l => {
+  const mx = l.reduce((s, p) => s + p[0], 0) / l.length, my = l.reduce((s, p) => s + p[1], 0) / l.length;
+  return l.map(p => [mx + (p[0] - mx) * FL_LOCH_GROESSE, my + (p[1] - my) * FL_LOCH_GROESSE]);
+});
+// heller Grat auf der glatten Kante links
+const FL_GRAT = [[[172,235],[158,330],[172,450],[212,570],[257,700],[287,800],[304,900],[311,1000],[303,1100]]];
+const FL_HERZ = [[385,300],[300,250],[225,170],[218,110],[262,62],[330,75],[372,105],[420,55],[470,40],[497,95],[480,180],[440,250]];
+// Rillen zwischen den Federn: an der glatten Kante entlang, unten zwischen den langen Federn,
+// und von jeder Kerbe am rechten Rand zum nächsten Loch
+const FL_RILLEN = [
+  [[205,215],[185,330],[200,450],[240,570],[285,700],[315,800],[335,900],[345,1000],[335,1100],[315,1165]],
+  [[388,1005],[398,1080],[380,1150]], [[477,940],[470,1020],[440,1062]], [[562,805],[556,870],[545,950]],
+  [[372,720],[400,850],[420,980],[416,1090]], [[300,690],[330,760],[350,860]],
+  [[622,420],[590,425],[545,440]], [[620,598],[600,575],[555,558]], [[592,772],[590,790],[565,805]],
+  [[540,930],[520,945],[478,940]], [[440,1062],[420,1050],[388,1005]],
+  [[268,470],[300,500],[335,450]], [[320,415],[345,440],[375,350]], [[450,445],[480,470],[520,450]], [[390,595],[440,640],[480,555]],
+];
+// geschlossene, weiche Kurve durch die Punkte (Catmull-Rom)
+function flGlatt(ctx, p) {
+  const n = p.length, P = i => p[(i + n) % n];
+  ctx.moveTo(p[0][0], p[0][1]);
+  for (let i = 0; i < n; i++) {
+    const a = P(i - 1), b = P(i), c = P(i + 1), d = P(i + 2);
+    ctx.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]);
+  }
+  ctx.closePath();
+}
+function flLinien(ctx, linien) {         // offene weiche Linien durch die Punkte
+  ctx.save(); ctx.transform(FL_KX, 0, 0, FL_KY, -FL_X0 * FL_KX, FL_OBEN - FL_Y0 * FL_KY);
+  ctx.beginPath();
+  linien.forEach(p => {
+    ctx.moveTo(p[0][0], p[0][1]);
+    for (let i = 1; i < p.length - 1; i++) {
+      const e = i === p.length - 2 ? p[i + 1] : [(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2];
+      ctx.quadraticCurveTo(p[i][0], p[i][1], e[0], e[1]);
+    }
+  });
+  ctx.restore();
+}
+function flPfad(ctx, formen) {          // Pfad in Vorlagen-Punkten bauen, gezeichnet wird danach in Zeichen-Einheiten
+  ctx.save(); ctx.transform(FL_KX, 0, 0, FL_KY, -FL_X0 * FL_KX, FL_OBEN - FL_Y0 * FL_KY);
+  ctx.beginPath(); formen.forEach(f => flGlatt(ctx, f));
+  ctx.restore();
+}
+function drawFluegel(ctx, cx, topY, mc) {
+  // Verbindungsring zum Flügel
+  ctx.beginPath(); ctx.arc(cx, topY + 4, 4, 0, Math.PI * 2);
+  ctx.strokeStyle = mc.hex; ctx.lineWidth = 2; ctx.stroke();
+
+  const dunkel = darken(mc.hex, .42), tief = darken(mc.hex, .3);
+  const flaeche = [FL_UMRISS].concat(FL_LOECHER_G);
+  // Strich entlang eines Pfads, um (dx, dy) versetzt: so entstehen Licht und Schatten an den Kanten
+  const kante = (formen, dx, dy, farbe, breite, alpha, regel) => {
+    ctx.save(); ctx.translate(dx, dy); flPfad(ctx, formen);
+    ctx.globalAlpha = alpha; ctx.strokeStyle = farbe; ctx.lineWidth = breite; ctx.stroke(); ctx.restore();
+  };
+  ctx.save(); ctx.translate(cx, topY + 8); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // Öse am Flügel
+  ctx.strokeStyle = metall(ctx, mc, -3, 3); ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(0, 2, 2.2, 0, Math.PI * 2); ctx.stroke();
+  // Flügel: Metallfläche mit Löchern
+  flPfad(ctx, flaeche);
+  const g = ctx.createLinearGradient(-14, 10, 11, 50);
+  g.addColorStop(0, mc.shimmer); g.addColorStop(.45, mc.hex); g.addColorStop(1, darken(mc.hex, .74));
+  ctx.fillStyle = g; ctx.fill('evenodd');
+  // alles Weitere nur auf dem Metall, nicht in den Löchern
+  ctx.save(); ctx.clip('evenodd');
+  // runde Kanten: Schatten unten rechts, Licht oben links, je weich in zwei Stufen
+  kante(flaeche, -.9, -.9, tief, 2.2, .22); kante(flaeche, -.5, -.5, tief, 1.1, .38);
+  kante(flaeche, .9, .9, '#fff', 2, .3);    kante(flaeche, .5, .5, '#fff', .9, .6);
+  // Rillen zwischen den Federn: weicher Schatten, dunkle Linie, daneben ein heller Grat
+  ctx.save(); ctx.translate(-.35, -.25); flLinien(ctx, FL_RILLEN); ctx.globalAlpha = .2; ctx.strokeStyle = tief; ctx.lineWidth = 1.9; ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(.5, .35); flLinien(ctx, FL_RILLEN); ctx.globalAlpha = .65; ctx.strokeStyle = '#fff'; ctx.lineWidth = .6; ctx.stroke(); ctx.restore();
+  flLinien(ctx, FL_RILLEN); ctx.globalAlpha = .8; ctx.strokeStyle = dunkel; ctx.lineWidth = .5; ctx.stroke(); ctx.globalAlpha = 1;
+  // Glanz auf der glatten Kante
+  flLinien(ctx, FL_GRAT); ctx.globalAlpha = .3; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.globalAlpha = .7; ctx.lineWidth = .55; ctx.stroke(); ctx.globalAlpha = 1;
+  // Schatten des Herzens auf dem Flügel
+  ctx.save(); ctx.translate(.7, 1); flPfad(ctx, [FL_HERZ]); ctx.globalAlpha = .3; ctx.fillStyle = tief; ctx.fill(); ctx.restore();
+  ctx.restore();
+  // Tiefe in den Löchern: die Wand des Metalls oben links
+  ctx.save(); flPfad(ctx, FL_LOECHER_G); ctx.clip();
+  kante(FL_LOECHER_G, .55, .6, tief, 1.3, .9);
+  ctx.restore();
+  // feiner Rand
+  flPfad(ctx, flaeche); ctx.globalAlpha = .75; ctx.strokeStyle = dunkel; ctx.lineWidth = .35; ctx.stroke(); ctx.globalAlpha = 1;
+  // Herz, poliert und gewölbt
+  flPfad(ctx, [FL_HERZ]);
+  const h = ctx.createRadialGradient(-5.4, 8.6, .4, -3.6, 11.5, 9.5);
+  h.addColorStop(0, '#fff'); h.addColorStop(.28, mc.shimmer); h.addColorStop(.7, mc.hex); h.addColorStop(1, darken(mc.hex, .55));
+  ctx.fillStyle = h; ctx.fill();
+  ctx.save(); ctx.clip();
+  kante([FL_HERZ], -.9, -.9, tief, 2, .3); kante([FL_HERZ], .7, .7, '#fff', 1.2, .5);
+  ctx.restore();
+  flPfad(ctx, [FL_HERZ]); ctx.globalAlpha = .75; ctx.strokeStyle = dunkel; ctx.lineWidth = .4; ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+// ── Stern-Anhänger (nur noch für ältere Sternschnuppen-Bestellungen, siehe lrSetze) ───────────────────────────────────────────
 function drawStern(ctx, cx, topY, mc) {
   // Verbindungsring zum Stern
   ctx.beginPath();
@@ -413,7 +535,7 @@ function drawStern(ctx, cx, topY, mc) {
 
 // ── Ohrring zeichnen ─────────────────────────────────────────
 
-function drawSternEarring(ctx, cx, startY) {
+function drawOhrring(ctx, cx, startY) {
   const mc = getMetalColor();
   const R_CRYSTAL = 10;
 
@@ -432,12 +554,16 @@ function drawSternEarring(ctx, cx, startY) {
     y += R_CRYSTAL;
   }
 
-  drawStern(ctx, cx, y, mc);
+  state.stern ? drawStern(ctx, cx, y, mc) : drawFluegel(ctx, cx, y, mc);
 }
+
+// Name des Modells: Engelsflügel; Sternschnuppen nur für ältere Bestellungen
+function modellName() { return state.stern ? 'Sternschnuppen Ohrringe' : 'Engelsflügel Ohrringe'; }
 
 function getEarringHeight() {
   const claspH = state.clasp === 'haken' ? 50 : 49;
-  return claspH + 8 + 60 + 35; // Ring + 3 Kristalle + Stern
+  if (state.stern) return claspH + 8 + 60 + 35;
+  return claspH + 8 + 60 + 8 + FLUEGEL_L; // Ring + 3 Kristalle + Ring + Flügel
 }
 
 function drawEarrings() {
@@ -455,8 +581,8 @@ function drawEarrings() {
   ctx.translate(150, 0);
   ctx.scale(SCALE, SCALE);
   ctx.translate(-150, 0);
-  drawSternEarring(ctx, 105, startY);
-  drawSternEarring(ctx, 195, startY);
+  drawOhrring(ctx, 105, startY);
+  drawOhrring(ctx, 195, startY);
   ctx.restore();
 
   updateLabel();
@@ -552,7 +678,7 @@ function updateLabel() {
   if (isReady()) {
     const colorStr = state.count === 1 ? state.slots[0] : state.slots.join(' · ');
     const claspName = state.clasp === 'haken' ? 'Ohrhaken' : 'Klapp-Verschluss';
-    label.textContent = `Sternschnuppen Ohrringe · ${colorStr} · ${state.metal} · ${claspName}`;
+    label.textContent = `${modellName()} · ${colorStr} · ${state.metal} · ${claspName}`;
     label.className = 'preview-label filled';
   } else {
     label.textContent = 'Wähle Edelstahl, Verschluss und Farben – die Ohrringe füllen sich.';
@@ -610,7 +736,7 @@ function buildSummary() {
   } else {
     colorLines = state.slots.map((s, i) => `Farbe ${i+1}: ${s}`).join('\n');
   }
-  return `Sternschnuppen Ohrringe\n${colorLines}\nEdelstahl: ${state.metal}\nVerschluss: ${claspName}\nPreis: 45 €`;
+  return `${modellName()}\n${colorLines}\nEdelstahl: ${state.metal}\nVerschluss: ${claspName}\nPreis: 45 €`;
 }
 
 // ---- Fertige Ohrringe als Bild speichern (seit 13.10.2026, wie im Wunscharmband) ----
@@ -687,7 +813,7 @@ function bildSpeichern() {
 // "Jetzt bestellen" (seit 13.10.2026): öffnet die Bestellseite in der Shop-Seite selbst (target="_top").
 // Das Shop-Skript in Ecwid liest t (Auswahltext) und v (Verschluss) aus der Adresse und füllt die Bestellseite aus,
 // genau wie bei den Bestelllinks der Funkel-Galerie. Klappt im Shop nur ohne Abschottung (sandbox) des Rahmens.
-const BESTELLSEITE = 'https://laroyallanzarote.com/products/sternschnuppen-ohrringe-wunschanfertigung';
+const BESTELLSEITE = 'https://laroyallanzarote.com/products/engelsflugel-ohrringe-wunschanfertigung';
 function bestellLink() {
   // Verschluss steht nur im Auswahltext; die Bestellseite hat seit 28.10.2026 keine Verschluss-Auswahl mehr
   return BESTELLSEITE + '?t=' + encodeURIComponent(buildSummary());
@@ -921,9 +1047,10 @@ window.addEventListener('message', e => {
   (e.source || window.parent).postMessage(antwort, '*');
 });
 
-// Sternschnuppen: Bestelltext → Auswahl
+// Engelsflügel (und ältere Sternschnuppen): Bestelltext → Auswahl
 function lrSetze(f) {
-  if (!/^Sternschnuppen/.test(f.kopf)) throw new Error('Keine Sternschnuppen Ohrringe: ' + f.kopf);
+  if (!/^(Engelsflügel|Sternschnuppen)/.test(f.kopf)) throw new Error('Keine Engelsflügel Ohrringe: ' + f.kopf);
+  state.stern = /^Sternschnuppen/.test(f.kopf);
   state.metal = f.Edelstahl || null;
   state.clasp = /haken/i.test(f.Verschluss || '') ? 'haken' : 'klapp';
   state.slots = f.nummern;
