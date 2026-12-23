@@ -736,7 +736,7 @@ function buildSummary() {
   } else {
     colorLines = state.slots.map((s, i) => `Farbe ${i+1}: ${s}`).join('\n');
   }
-  return `${modellName()}\n${colorLines}\nEdelstahl: ${state.metal}\nVerschluss: ${claspName}\nPreis: 45 €`;
+  return `${modellName()}\n${colorLines}\nEdelstahl: ${state.metal}\nVerschluss: ${claspName}\nPreis: ${state.stern ? 45 : 50} €`;   // Sternschnuppen kosteten 45 €
 }
 
 // ---- Fertige Ohrringe als Bild speichern (seit 13.10.2026, wie im Wunscharmband) ----
