@@ -1251,6 +1251,8 @@
     $("titel").hidden = false;
     $("ziehen").hidden = false;
     window.scrollTo({ top: 0, behavior: "auto" });
+    // Im Shop steht der Knopf unter den Schmuckstücken: Der Shop rollt zurück zum Anfang des Orakels.
+    if (eingebettet) { try { window.parent.postMessage({ funkelOrakel: "oben" }, "*"); } catch (e) {} }
   });
 
   // ---------- Schmuckstücke in der gezogenen Farbe, live aus dem Shop ----------
