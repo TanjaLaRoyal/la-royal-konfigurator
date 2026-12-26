@@ -77,34 +77,171 @@
     text-wrap: balance;
   }
 
+  /* Vier verdeckte Orakelkarten, als Fächer ausgelegt wie Tarotkarten: Hochformat,
+     runde Ecken. Auf jeder Rückseite sitzt ein grauer Kristall. */
   .kristalle {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-    margin-top: 32px;
-  }
-  @media (max-width: 460px) {
-    .kristalle { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    display: flex; justify-content: center; align-items: flex-end;
+    margin: 62px auto 0; padding-bottom: 16px;
   }
   .kristall {
-    background: none; border: 0; padding: 8px 2px 12px;
-    cursor: pointer; border-radius: 4px;
-    display: flex; justify-content: center;
-    transition: transform .22s ease;
+    position: relative; display: block; flex: 0 0 auto;
+    width: min(23.5vw, 128px); aspect-ratio: 2 / 3;
+    margin: 0 -5px; padding: 0; border: 0; background: none; cursor: pointer;
+    border-radius: 7% / 4.7%;
+    transform-origin: 50% 100%;
+    transform: translateY(var(--tief, 0px)) rotate(var(--lage, 0deg));
+    transition: transform .28s ease, opacity .3s ease;
   }
-  .kristall canvas { display: block; width: 100%; height: auto; max-width: 136px; }
-  .kristall:hover { transform: translateY(-5px); }
-  .kristall:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; }
+  .kristall:nth-child(1) { --lage: -9deg; --tief: 12px; }
+  .kristall:nth-child(2) { --lage: -3deg; }
+  .kristall:nth-child(3) { --lage: 3deg; }
+  .kristall:nth-child(4) { --lage: 9deg; --tief: 12px; }
+  .kristall:hover { transform: translateY(calc(var(--tief, 0px) - 12px)) rotate(var(--lage, 0deg)); }
+  .kristall:focus-visible { outline: 2px solid var(--tinte); outline-offset: 4px; }
+
+  .rueck {
+    position: absolute; inset: 0; border-radius: 7% / 4.7%; overflow: hidden;
+    background: radial-gradient(130% 110% at 28% 16%, #0C3C82 0%, #03265B 55%, #021A40 100%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 16px 26px -14px rgba(3, 38, 91, .8);
+  }
+  .rueck::before, .rueck::after {
+    content: ""; position: absolute; border-radius: 4% / 2.7%; pointer-events: none;
+  }
+  .rueck::before { inset: 5% 7.5%; border: 1px solid rgba(255, 255, 255, .6); }
+  .rueck::after  { inset: 7% 10.5%; border: 1px solid rgba(255, 255, 255, .22); }
+  .rueck .hof {
+    position: absolute; left: 50%; top: 50%; width: 96%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 100%);
+  }
+  .rueck canvas {
+    position: absolute; left: 50%; top: 50%; width: 100%; height: auto; transform: translate(-50%, -50%);
+  }
+  .rueck .stern {
+    position: absolute; left: 50%; width: 8%; aspect-ratio: 1; margin-left: -4%;
+    background: rgba(255, 255, 255, .7);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  }
+  .rueck .stern.oben { top: 11.5%; }
+  .rueck .stern.unten { bottom: 11.5%; }
+  .rueck .glanz {
+    position: absolute; inset: 0; opacity: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.32) 50%, rgba(255,255,255,0) 60%);
+    background-size: 320% 100%; background-position: 100% 0;
+  }
+  /* Reihum hebt sich eine Karte, und ein Lichtreflex wandert darüber. */
+  @media (prefers-reduced-motion: no-preference) {
+    .kristall .rueck { animation: heben 7.2s ease-in-out infinite; }
+    .kristall .glanz { animation: reflex 7.2s linear infinite; }
+    .kristall:nth-child(1) .rueck, .kristall:nth-child(1) .glanz { animation-delay: .8s; }
+    .kristall:nth-child(2) .rueck, .kristall:nth-child(2) .glanz { animation-delay: 4.4s; }
+    .kristall:nth-child(3) .rueck, .kristall:nth-child(3) .glanz { animation-delay: 2.6s; }
+    .kristall:nth-child(4) .rueck, .kristall:nth-child(4) .glanz { animation-delay: 6.2s; }
+    @keyframes heben {
+      0%, 17%, 100% { transform: none; }
+      8% { transform: translateY(-10px); }
+    }
+    @keyframes reflex {
+      0%   { background-position: 100% 0; opacity: 0; }
+      2%   { opacity: 1; }
+      13%  { background-position: 0 0; opacity: 1; }
+      15%, 100% { background-position: 0 0; opacity: 0; }
+    }
+  }
+
+  /* Die Ziehung: die angetippte Karte wird aus dem Fächer nach oben herausgezogen,
+     die anderen drei verblassen, die gezogene fliegt nach vorn, ihr Kristall färbt
+     sich ein, Funken sprühen, die Karte dreht sich um. */
+  .kristalle.zieht .kristall { pointer-events: none; }
+  .kristalle.zieht .rueck, .kristalle.zieht .glanz { animation: none; }
+  .kristall.gezogen {
+    z-index: 2; transform: translateY(-30%) rotate(0deg);
+    transition: transform .4s cubic-bezier(.3, .9, .3, 1);
+  }
+  .kristall.weg { opacity: 0; }
+
+  /* Schmuckstücke in der gezogenen Farbe, live aus dem Shop */
+  .schmuck { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--linie); animation: auf .45s ease both; }
+  .schmuck-vor {
+    margin: 0; text-align: center; font-size: 11px; font-weight: 500;
+    letter-spacing: .3em; text-transform: uppercase; color: var(--leise);
+  }
+  .schmuck-titel {
+    margin: 6px 0 0; text-align: center; text-wrap: balance;
+    font-family: "Playfair Display", Georgia, serif; font-weight: 500;
+    font-size: clamp(22px, 6vw, 27px); line-height: 1.25; color: var(--tinte);
+  }
+  .stuecke {
+    list-style: none; margin: 20px 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  @media (max-width: 560px) { .stuecke { grid-template-columns: repeat(2, 1fr); } }
+  .stuecke li[hidden] { display: none; }
+  .stuecke a {
+    display: block; height: 100%; color: var(--schwarz); text-decoration: none;
+    background: var(--karte-bg); border: 1px solid var(--linie); border-radius: 3px; overflow: hidden;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .stuecke a:hover { transform: translateY(-3px); box-shadow: 0 16px 24px -18px rgba(3, 38, 91, .5); }
+  .stuecke a:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; }
+  .stuecke .bild { aspect-ratio: 1; background: var(--grund-2); overflow: hidden; }
+  .stuecke img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .stuecke .titel-s { font-size: 13px; font-weight: 500; line-height: 1.35; padding: 9px 10px 0; }
+  .stuecke .preis { font-size: 13px; color: var(--leise); padding: 2px 10px 11px; font-variant-numeric: tabular-nums; }
+
   @media (prefers-reduced-motion: reduce) {
-    .kristall, .buehne { transition: none !important; animation: none !important; }
+    .kristall, .rueck, .glanz, .buehne, .schmuck { transition: none !important; animation: none !important; }
   }
 
   .rahmen {
     width: 100%; max-width: 400px; margin: 0 auto;
-    border-radius: 3px; overflow: hidden;
-    box-shadow: var(--schatten); background: var(--karte-bg);
+    perspective: 1200px; position: relative; z-index: 2;
   }
-  .rahmen img { display: block; width: 100%; height: auto; }
+  .rahmen.fliegt { transition: transform .7s cubic-bezier(.3, .9, .3, 1); }
+  .wender { position: relative; aspect-ratio: 1; transform-style: preserve-3d; }
+  .wender img {
+    display: block; width: 100%; height: 100%; border-radius: 3px; background: var(--karte-bg);
+    box-shadow: var(--schatten);
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  /* Die grosse Rückseite ist eine Tarotkarte im Hochformat, das Kärtchen auf der
+     Vorderseite ist quadratisch. Der Wechsel fällt nicht auf, weil die Karte beim
+     Umdrehen einen Augenblick lang auf der Kante steht. */
+  .wender .rueck {
+    display: none; inset: -4% 14%; transform: rotateY(180deg);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), var(--schatten);
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .wender.verdeckt { transform: rotateY(180deg); }
+  .wender.verdeckt .rueck, .wender.dreht .rueck { display: block; }
+  .wender.dreht { transition: transform .85s cubic-bezier(.45, .05, .25, 1); }
+  .rueck.faerbt canvas { animation: aufleuchten 1.6s ease-in-out; }
+  @keyframes aufleuchten {
+    0%, 100% { filter: none; }
+    60% { filter: brightness(1.16) saturate(1.1); }
+  }
+  .funke {
+    position: absolute; z-index: 3; width: 12px; height: 12px; pointer-events: none;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: funke 1.3s ease-out forwards;
+  }
+  @keyframes funke {
+    0%   { transform: translate(-50%, -50%) scale(.2); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--gr)) rotate(120deg); opacity: 0; }
+  }
+  .schein {
+    position: absolute; z-index: 3; width: 240px; height: 240px; margin: -120px 0 0 -120px;
+    border-radius: 50%; pointer-events: none; animation: schein 1.5s ease-out forwards;
+  }
+  @keyframes schein {
+    0%   { transform: scale(.2); opacity: 0; }
+    35%  { transform: scale(1); opacity: .8; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  #ergebnis { margin-top: 26px; }
+  .buehne { position: relative; }
+  .knoepfe, .hinweis { transition: opacity .45s ease; }
+  .buehne.wartet .knoepfe, .buehne.wartet .hinweis { opacity: 0; pointer-events: none; }
+  .buehne.wartet .schmuck { visibility: hidden; }
 
   .buehne { animation: auf .45s ease both; }
   @keyframes auf {
@@ -194,19 +331,30 @@
   <h1 id="titel">Funkel Orakel</h1>
 
   <section id="ziehen">
-    <p class="einstimmung">Welcher Kristall soll es heute sein, liebe Funkelgöttin?<br>Such dir einen aus.</p>
+    <p class="einstimmung">Welcher Kristall soll es heute sein, liebe Funkelgöttin?<br>Zieh eine Karte.</p>
     <div class="kristalle" id="kristalle"></div>
   </section>
 
   <section id="ergebnis" hidden>
     <div class="buehne" id="buehne">
-      <div class="rahmen"><img id="karte" alt="Spruchkärtchen"></div>
+      <div class="rahmen" id="rahmen">
+        <div class="wender" id="wender">
+          <img id="karte" alt="Spruchkärtchen">
+          <div class="rueck" id="rueckGross"></div>
+        </div>
+      </div>
       <div class="knoepfe">
         <button type="button" class="tat" id="btnTeilen">Teilen</button>
         <button type="button" class="tat leer" id="btnSpeichern">Bild speichern</button>
         <button type="button" class="tat leer" id="btnNochmal">Nochmal ziehen</button>
       </div>
       <p class="hinweis" id="hinweis">&nbsp;</p>
+      <div class="schmuck" id="schmuck" hidden>
+        <p class="schmuck-vor">Swarovski Kristall Farbe</p>
+        <h2 class="schmuck-titel" id="schmuckTitel"></h2>
+        <ul class="stuecke" id="stuecke"></ul>
+        <div class="knoepfe"><button type="button" class="tat leer" id="btnMehr" hidden></button></div>
+      </div>
     </div>
   </section>
 
@@ -728,23 +876,94 @@
   var aktuelleVier = [];
   function auslegen() { aktuelleVier = vierFarben(); auslegenMalen(); }
   // zeichnet die aktuellen vier und das Kärtchen neu, sobald ein Foto geladen ist
-  function neuMalen() { if (aktuelleVier.length) auslegenMalen(); malen(); }
+  function neuMalen() { if (aktuelleVier.length && !zieht) auslegenMalen(); malen(); }
+  function kristallBild(f, grau) {
+    var c = document.createElement("canvas");
+    var S = 2, G = 150;
+    c.width = G * S; c.height = G * S;
+    var ctx = c.getContext("2d");
+    ctx.scale(S, S);
+    kristall(ctx, G / 2, G / 2, G * 0.58, G * 0.60, f, false, grau);
+    return c;
+  }
+  // Rückseite einer Orakelkarte: Lichthof, grauer Kristall, zwei Sterne, Lichtreflex
+  function rueckFuellen(el, f) {
+    el.innerHTML = "";
+    var hof = document.createElement("b"); hof.className = "hof"; el.appendChild(hof);
+    el.appendChild(kristallBild(f, true));
+    ["oben", "unten"].forEach(function (wo) {
+      var st = document.createElement("span"); st.className = "stern " + wo; el.appendChild(st);
+    });
+    var g = document.createElement("i"); g.className = "glanz"; el.appendChild(g);
+  }
+
+  // Der graue Kristall färbt sich ein: Die Farbe breitet sich von einer Stelle im
+  // Kristall aus wie Tinte in Wasser, mit weichem, unregelmässigem Rand. Gerechnet
+  // wird Bildpunkt für Bildpunkt zwischen dem grauen und dem farbigen Foto.
+  function einfaerben(leinwand, f, dauer) {
+    var w = leinwand.width, h = leinwand.height, ctx = leinwand.getContext("2d");
+    var grau, farbe;
+    try {
+      grau = ctx.getImageData(0, 0, w, h).data;
+      farbe = kristallBild(f, false).getContext("2d").getImageData(0, 0, w, h).data;
+    } catch (e) { return; }
+    var aus = ctx.createImageData(w, h), z = aus.data;
+
+    // weiche Zufallskarte (Gitter 7 x 7, dazwischen geglättet)
+    var N = 7, gitter = [], i;
+    for (i = 0; i < (N + 1) * (N + 1); i++) gitter.push(Math.random());
+    function glatt(t) { return t * t * (3 - 2 * t); }
+    var qx = w * (0.38 + Math.random() * 0.24), qy = h * (0.38 + Math.random() * 0.24);
+    var weit = Math.sqrt(w * w + h * h) * 0.36;
+    var karte = new Float32Array(w * h);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var gx = x / w * N, gy = y / h * N, ix = Math.floor(gx), iy = Math.floor(gy);
+        var fx = glatt(gx - ix), fy = glatt(gy - iy);
+        var a = gitter[iy * (N + 1) + ix], b = gitter[iy * (N + 1) + ix + 1];
+        var c = gitter[(iy + 1) * (N + 1) + ix], d = gitter[(iy + 1) * (N + 1) + ix + 1];
+        var rauschen = a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+        var dx = x - qx, dy = y - qy;
+        karte[y * w + x] = 0.55 * Math.min(1, Math.sqrt(dx * dx + dy * dy) / weit) + 0.45 * rauschen;
+      }
+    }
+
+    var start = null, RAND = 0.42;
+    function bild(jetzt) {
+      if (start === null) start = jetzt;
+      var p = Math.min(1, (jetzt - start) / dauer);
+      var stand = (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2) * (1 + RAND);
+      for (var k = 0, n = w * h; k < n; k++) {
+        var t = (stand - karte[k]) / RAND;
+        t = t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+        var j = k * 4, ag = grau[j + 3] * (1 - t), af = farbe[j + 3] * t, al = ag + af;
+        if (al > 0) {
+          z[j]     = (grau[j] * ag + farbe[j] * af) / al;
+          z[j + 1] = (grau[j + 1] * ag + farbe[j + 1] * af) / al;
+          z[j + 2] = (grau[j + 2] * ag + farbe[j + 2] * af) / al;
+        }
+        z[j + 3] = al;
+      }
+      ctx.putImageData(aus, 0, 0);
+      if (p < 1) requestAnimationFrame(bild);
+    }
+    requestAnimationFrame(bild);
+  }
+
   function auslegenMalen() {
     var box = $("kristalle");
     box.innerHTML = "";
+    box.classList.remove("zieht");
     aktuelleVier.forEach(function (f) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "kristall";
-      b.setAttribute("aria-label", "Kristall wählen");
-      var c = document.createElement("canvas");
-      var S = 2, G = 150;
-      c.width = G * S; c.height = G * S;
-      var ctx = c.getContext("2d");
-      ctx.scale(S, S);
-      kristall(ctx, G / 2, G / 2 - 6, G * 0.58, G * 0.60, f, true, true);
-      b.appendChild(c);
-      b.addEventListener("click", function () { ziehen(f); });
+      b.setAttribute("aria-label", "Karte ziehen");
+      var r = document.createElement("span");
+      r.className = "rueck";
+      rueckFuellen(r, f);
+      b.appendChild(r);
+      b.addEventListener("click", function () { ziehen(f, b); });
       box.appendChild(b);
     });
   }
@@ -931,12 +1150,102 @@
     leinwand.toBlob(function (b) { letzterBlob = b; }, "image/png");
   }
 
-  function ziehen(farbe) {
+  // ---------- Die Ziehung als Moment (rund zwei Sekunden) ----------
+  var zieht = false;
+  var ruhig = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // Funken in Weiss, Gold und der Kristallfarbe. Sie sprühen über der dunklen Rückseite;
+  // sehr dunkle Farben sprühen aufgehellt, damit man sie dort sieht.
+  function funkenSpruehen(box, x, y, farbe) {
+    var dunkel = hsl(farbe[1])[2] < 0.3;
+    var ton = dunkel ? mischen(farbe[1], "#FFFFFF", 0.55) : farbe[1];
+    var farben = ["#FFFFFF", ton, "#E6C573", mischen(farbe[1], "#FFFFFF", 0.6), "#FFFFFF", "#F0D99A"];
+    var sch = document.createElement("span");
+    sch.className = "schein"; sch.style.left = x + "px"; sch.style.top = y + "px";
+    var kern = mischen(farbe[1], "#FFFFFF", 0.6);
+    sch.style.background = "radial-gradient(closest-side, " + kern + "cc 0%, " + kern + "55 45%, " + kern + "00 100%)";
+    box.appendChild(sch);
+    setTimeout(function () { sch.remove(); }, 1600);
+    for (var i = 0; i < 60; i++) {
+      var f = document.createElement("span");
+      var w = Math.random() * Math.PI * 2, weit = 60 + Math.random() * 180;
+      f.className = "funke";
+      f.style.left = x + "px"; f.style.top = y + "px";
+      f.style.setProperty("--dx", Math.cos(w) * weit + "px");
+      f.style.setProperty("--dy", Math.sin(w) * weit + "px");
+      f.style.setProperty("--gr", (0.4 + Math.random() * Math.random() * 2.6).toFixed(2));
+      f.style.background = farben[i % farben.length];
+      f.style.animationDelay = (Math.random() * 0.5) + "s";
+      box.appendChild(f);
+      (function (el) { setTimeout(function () { el.remove(); }, 1900); })(f);
+    }
+  }
+
+  var RUECK_BREITE = 0.72;   // Breite der grossen Rückseite im Rahmen (CSS: .wender .rueck, inset 14 %)
+
+  function ziehen(farbe, knopf) {
+    if (zieht) return;
     var spruch = neuerSpruch();
     merken(zuletztSprueche, spruch, SPRUECHE.length);
     merken(zuletztFarben, farbe[0], FARBEN.length);
     letzteWahl = { farbe: farbe, spruch: spruch };
     malen();
+    melden("gezogen", farbe[0]);
+    schmuckZeigen(farbe);
+    if (ruhig || !knopf) { karteZeigen(); return; }
+
+    zieht = true;
+    var box = $("kristalle"), buehne = $("buehne"), rahmen = $("rahmen"), wender = $("wender");
+    box.classList.add("zieht");
+    knopf.classList.add("gezogen");
+    setTimeout(function () {
+      Array.prototype.forEach.call(box.querySelectorAll(".kristall"), function (b) {
+        if (b !== knopf) b.classList.add("weg");
+      });
+    }, 200);
+
+    setTimeout(function () {
+      // Die herausgezogene Karte wird zur grossen: Die grosse liegt verdeckt genau
+      // dort, wo die kleine steht, und fliegt von da an ihren Platz.
+      window.scrollTo({ top: 0, behavior: "auto" });
+      var r0 = knopf.getBoundingClientRect();
+      var gross = $("rueckGross");
+      gross.className = "rueck";
+      rueckFuellen(gross, farbe);
+      wender.classList.remove("dreht");
+      wender.classList.add("verdeckt");
+      buehne.classList.add("wartet");
+      buehne.style.animation = "none";
+      $("hinweis").innerHTML = "&nbsp;";
+      $("ziehen").hidden = true;
+      $("ergebnis").hidden = false;
+      rahmen.classList.remove("fliegt");
+      rahmen.style.transform = "none";
+      var r1 = rahmen.getBoundingClientRect();
+      rahmen.style.transform = "translate(" + (r0.left + r0.width / 2 - r1.left - r1.width / 2) + "px, " +
+        (r0.top + r0.height / 2 - r1.top - r1.height / 2) + "px) scale(" + (r0.width / (r1.width * RUECK_BREITE)) + ")";
+      void rahmen.offsetWidth;
+      rahmen.classList.add("fliegt");
+      rahmen.style.transform = "none";
+
+      setTimeout(function () {
+        gross.classList.add("faerbt");
+        einfaerben(gross.querySelector("canvas"), farbe, 1250);
+        var b = buehne.getBoundingClientRect(), r = rahmen.getBoundingClientRect();
+        funkenSpruehen(buehne, r.left - b.left + r.width / 2, r.top - b.top + r.height / 2, farbe);
+      }, 560);
+      setTimeout(function () { wender.classList.add("dreht"); wender.classList.remove("verdeckt"); }, 1950);
+      setTimeout(function () {
+        wender.classList.remove("dreht");
+        rahmen.classList.remove("fliegt");
+        buehne.classList.remove("wartet");
+        zieht = false;
+      }, 2830);
+    }, 480);
+  }
+
+  // ohne Bewegung (Einstellung des Geräts): das Kärtchen erscheint wie bisher
+  function karteZeigen() {
     $("hinweis").innerHTML = "&nbsp;";
     $("ziehen").hidden = true;
     $("ergebnis").hidden = false;
@@ -961,6 +1270,7 @@
 
   $("btnSpeichern").addEventListener("click", function () {
     if (!letzterBlob) return;
+    if (letzteWahl) melden("gespeichert", letzteWahl.farbe[0]);
     if (istAppBrowser) {
       $("hinweis").innerHTML = "Bitte mach einen Screenshot, hier klappt das Speichern nicht.";
       return;
@@ -988,6 +1298,7 @@
 
   $("btnTeilen").addEventListener("click", function () {
     if (!letzterBlob) return;
+    if (letzteWahl) melden("geteilt", letzteWahl.farbe[0]);
     var datei = null;
     try { datei = new File([letzterBlob], "funkel-orakel.png", { type: "image/png" }); } catch (e) {}
     if (datei && navigator.canShare && navigator.canShare({ files: [datei] })) {
@@ -997,7 +1308,135 @@
     }
   });
 
+  // ---------- Schmuckstücke in der gezogenen Farbe, live aus dem Shop ----------
+  // Das Orakel liest beim Start einmal alle aktiven, lieferbaren Stücke über die
+  // Shop-Schnittstelle, mit dem öffentlichen Leseschlüssel aus dem Quelltext der
+  // Shopseite (sieht nur, was Kundinnen auch sehen). Gezeigt werden Stücke, die in
+  // einer Farbfamilie hängen und die Farbe im Namen oder am Anfang der Beschreibung
+  // tragen: dieselbe Suche wie im Funkel Adventskalender (tuerchen_bauen.py).
+  // Antwortet der Shop nicht, bleibt der Abschnitt einfach weg.
+  var SHOP_API = "https://app.ecwid.com/api/v3/63002147/products";
+  var SHOP_SCHLUESSEL = "public_7idveUu3URT68GWxwRhSUhVX5bBYmLGm";
+  var FAMILIEN = [209009523, 209854007, 209856252, 209009524, 209009525, 209004523, 209009526, 209004778, 209667001];
+  // abweichende Schreibweisen einer Farbe: [gesucht wird], [vorher herausgenommen wird]
+  var SUCHE = {
+    "Rose AB": [["rose ab"], []],
+    "Türkise Lagune AB": [["türkise lagune", "blue zircon"], []],
+    "Himmelblau AB": [["himmelblau"], ["himmelblau matt"]],
+    "Pinke Buganvilla AB": [["pinke buganvilla", "pink buganvilla"], ["pinke buganvilla matt"]],
+    "Hibiskus Rot AB": [["hibiskus rot", "roter hibiskus", "rotem hibiskus"], []],
+    "Citrin Gelb AB": [["citrin"], []],
+    "Meeresblau": [["meeresblau", "meerblau"], []],
+    "Rotes Magma": [["rotes magma", "rote magma"], []],
+    "Glühende Lava": [["glühende lava"], ["wenn glühende lava so schnell"]]
+  };
+  var ERST = 4;   // so viele Stücke stehen zuerst da, der Rest über den Knopf
+
+  function kommtVor(text, farbe) {
+    var w = SUCHE[farbe] || [[farbe.replace(/\s+AB$/, "").toLowerCase()], []];
+    var t = text.toLowerCase();
+    w[1].forEach(function (o) { t = t.split(o).join(" "); });
+    return w[0].some(function (x) { return t.indexOf(x) !== -1; });
+  }
+  function klartext(h) {
+    try {
+      return (new DOMParser().parseFromString(h || "", "text/html").body.textContent || "").replace(/\s+/g, " ").trim();
+    } catch (e) { return ""; }
+  }
+
+  var shopStuecke = null, shopLaeuft = null;
+  function shopSeite(ab) {
+    var felder = "total,items(id,name,description,url,thumbnailUrl,defaultDisplayedPriceFormatted,categoryIds)";
+    return fetch(SHOP_API + "?enabled=true&inStock=true&limit=100&offset=" + ab + "&responseFields=" + encodeURIComponent(felder),
+      { headers: { Authorization: "Bearer " + SHOP_SCHLUESSEL } })
+      .then(function (r) { if (!r.ok) throw new Error("Shop " + r.status); return r.json(); });
+  }
+  function shopLaden() {
+    if (shopLaeuft) return shopLaeuft;
+    if (!window.fetch || !window.Promise) return (shopLaeuft = { then: function () { return this; }, catch: function () { return this; } });
+    shopLaeuft = shopSeite(0).then(function (erste) {
+      var rest = [];
+      for (var ab = 100; ab < (erste.total || 0); ab += 100) rest.push(shopSeite(ab));
+      return Promise.all(rest).then(function (weitere) {
+        var alle = erste.items || [];
+        weitere.forEach(function (w) { alle = alle.concat(w.items || []); });
+        shopStuecke = alle.filter(function (p) {
+          return p.thumbnailUrl && /^https:\/\/laroyallanzarote\.com\//.test(p.url || "") &&
+            (p.categoryIds || []).some(function (c) { return FAMILIEN.indexOf(c) !== -1; });
+        }).map(function (p) {
+          return { n: p.name, u: p.url, b: p.thumbnailUrl, p: p.defaultDisplayedPriceFormatted || "",
+                   d: klartext(p.description).slice(0, 500) };
+        });
+      });
+    });
+    shopLaeuft.catch(function () {});
+    return shopLaeuft;
+  }
+
+  function stueckeFuer(farbe) {
+    var ein = [], gemischt = [];
+    (shopStuecke || []).forEach(function (p) {
+      if (kommtVor(p.n, farbe)) ein.push(p);
+      else if (kommtVor(p.d, farbe)) gemischt.push(p);
+    });
+    return ein.concat(gemischt);
+  }
+
+  function schmuckZeigen(farbe) {
+    $("schmuck").hidden = true;
+    shopLaden().then(function () {
+      if (!letzteWahl || letzteWahl.farbe !== farbe || istListe()) return;
+      var st = stueckeFuer(farbe[0]);
+      if (!st.length) return;
+      $("schmuckTitel").textContent = "Schmuck in " + farbe[0];
+      var liste = $("stuecke");
+      liste.innerHTML = "";
+      st.forEach(function (p, i) {
+        var li = document.createElement("li");
+        if (i >= ERST) li.hidden = true;
+        var a = document.createElement("a");
+        a.href = p.u;
+        a.target = eingebettet ? "_top" : "_blank";
+        a.rel = "noopener";
+        var bild = document.createElement("div"); bild.className = "bild";
+        var img = document.createElement("img");
+        img.loading = "lazy"; img.alt = p.n; img.src = p.b;
+        bild.appendChild(img);
+        var t = document.createElement("div"); t.className = "titel-s"; t.textContent = p.n;
+        var pr = document.createElement("div"); pr.className = "preis"; pr.textContent = p.p;
+        a.appendChild(bild); a.appendChild(t); a.appendChild(pr);
+        a.addEventListener("click", function (e) {
+          melden("produkt", farbe[0], p.n);
+          // Neuer Tab (Cmd/Strg, Mitteltaste) oder ohne Shop: normal weiter.
+          if (!eingebettet || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          // Kurz warten, damit der Shop die Meldung noch absenden kann, dann zum Produkt.
+          e.preventDefault();
+          setTimeout(function () { window.open(p.u, "_top"); }, 250);
+        });
+        li.appendChild(a);
+        liste.appendChild(li);
+      });
+      var mehr = $("btnMehr");
+      mehr.hidden = st.length <= ERST;
+      mehr.textContent = "Alle " + st.length + " Stücke zeigen";
+      $("schmuck").hidden = false;
+    }).catch(function () {});
+  }
+  $("btnMehr").addEventListener("click", function () {
+    Array.prototype.forEach.call($("stuecke").children, function (li) { li.hidden = false; });
+    $("btnMehr").hidden = true;
+  });
+
+  // ---------- Zählen ----------
+  // Eingebettet im Shop meldet das Orakel, was eine Besucherin tut; der Einbau-Code
+  // im Shop gibt es an Google Analytics weiter (wie beim Funkel Adventskalender).
+  function melden(was, farbe, produkt) {
+    if (!eingebettet) return;
+    try { window.parent.postMessage({ funkelOrakel: "zaehlen", was: was, farbe: farbe, produkt: produkt || "" }, "*"); } catch (e) {}
+  }
+
   auslegen();
+  shopLaden();
   Object.keys(FOTO_SRC).forEach(function (n) { bildLaden(FOTO, n, FOTO_SRC[n]); });
   Object.keys(GRAU_SRC).forEach(function (n) { bildLaden(FOTO_GRAU, n, GRAU_SRC[n]); });
 
@@ -1021,6 +1460,7 @@
     letzteWahl = { farbe: farbe, spruch: spruch };
     malen();
     $("hinweis").innerHTML = "&nbsp;";
+    $("schmuck").hidden = true;
     $("ergebnis").hidden = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
