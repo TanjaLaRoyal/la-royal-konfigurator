@@ -160,7 +160,7 @@
   .kristall.weg { opacity: 0; }
 
   /* Schmuckstücke in der gezogenen Farbe, live aus dem Shop */
-  .schmuck { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--linie); animation: auf .45s ease both; }
+  .schmuck { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--linie); animation: auf .45s ease both; }
   .schmuck-vor {
     margin: 0; text-align: center; font-size: 11px; font-weight: 500;
     letter-spacing: .3em; text-transform: uppercase; color: var(--leise);
@@ -238,9 +238,10 @@
     100% { transform: scale(1.35); opacity: 0; }
   }
   #ergebnis { margin-top: 26px; }
+  #kopf[hidden] ~ #titel[hidden] ~ #ergebnis { margin-top: 0; }
   .buehne { position: relative; }
-  .knoepfe, .hinweis { transition: opacity .45s ease; }
-  .buehne.wartet .knoepfe, .buehne.wartet .hinweis { opacity: 0; pointer-events: none; }
+  .knoepfe { transition: opacity .45s ease; }
+  .buehne.wartet .knoepfe { opacity: 0; pointer-events: none; }
   .buehne.wartet .schmuck { visibility: hidden; }
 
   .buehne { animation: auf .45s ease both; }
@@ -267,12 +268,6 @@
   button.tat:active { transform: translateY(1px); }
   button.tat:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
 
-  .hinweis {
-    margin: 16px auto 0; max-width: 34ch; text-align: center;
-    font-size: 14px; font-weight: 400; line-height: 1.55;
-    color: var(--leise); min-height: 2.2em;
-  }
-  .hinweis strong { color: var(--schwarz); font-weight: 600; }
 
   .fuss {
     margin-top: 48px; padding-top: 18px;
@@ -343,17 +338,14 @@
           <div class="rueck" id="rueckGross"></div>
         </div>
       </div>
-      <div class="knoepfe">
-        <button type="button" class="tat" id="btnTeilen">Teilen</button>
-        <button type="button" class="tat leer" id="btnSpeichern">Bild speichern</button>
-        <button type="button" class="tat leer" id="btnNochmal">Nochmal ziehen</button>
-      </div>
-      <p class="hinweis" id="hinweis">&nbsp;</p>
       <div class="schmuck" id="schmuck" hidden>
         <p class="schmuck-vor">Swarovski Kristall Farbe</p>
         <h2 class="schmuck-titel" id="schmuckTitel"></h2>
         <ul class="stuecke" id="stuecke"></ul>
         <div class="knoepfe"><button type="button" class="tat leer" id="btnMehr" hidden></button></div>
+      </div>
+      <div class="knoepfe">
+        <button type="button" class="tat leer" id="btnNochmal">Nochmal ziehen</button>
       </div>
     </div>
   </section>
@@ -551,7 +543,7 @@
   }
 
   var $ = function (id) { return document.getElementById(id); };
-  var letzterBlob = null, letzteWahl = null;
+  var letzteWahl = null;
 
   // ---------- Farbrechnen ----------
   function rgb(hex) {
@@ -1147,7 +1139,6 @@
     var leinwand = karteZeichnen(letzteWahl.spruch, letzteWahl.farbe);
     $("karte").src = leinwand.toDataURL("image/png");
     $("karte").alt = "Spruchkärtchen in " + letzteWahl.farbe[0] + ": " + letzteWahl.spruch;
-    leinwand.toBlob(function (b) { letzterBlob = b; }, "image/png");
   }
 
   // ---------- Die Ziehung als Moment (rund zwei Sekunden) ----------
@@ -1216,8 +1207,8 @@
       wender.classList.add("verdeckt");
       buehne.classList.add("wartet");
       buehne.style.animation = "none";
-      $("hinweis").innerHTML = "&nbsp;";
       $("ziehen").hidden = true;
+      $("titel").hidden = true;
       $("ergebnis").hidden = false;
       rahmen.classList.remove("fliegt");
       rahmen.style.transform = "none";
@@ -1246,8 +1237,8 @@
 
   // ohne Bewegung (Einstellung des Geräts): das Kärtchen erscheint wie bisher
   function karteZeigen() {
-    $("hinweis").innerHTML = "&nbsp;";
     $("ziehen").hidden = true;
+    $("titel").hidden = true;
     $("ergebnis").hidden = false;
     var b = $("buehne");
     b.style.animation = "none"; void b.offsetWidth; b.style.animation = "";
@@ -1257,55 +1248,9 @@
   $("btnNochmal").addEventListener("click", function () {
     auslegen();
     $("ergebnis").hidden = true;
+    $("titel").hidden = false;
     $("ziehen").hidden = false;
     window.scrollTo({ top: 0, behavior: "auto" });
-  });
-
-  var istIPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-
-  // Browser in der Facebook- oder Instagram-App: Dort klappt das Speichern nicht
-  // (vor allem an Android-Handys), der Knopf meldete trotzdem "Gespeichert". Seit 01.11.2026.
-  var istAppBrowser = /FBAN|FBAV|FB_IAB|FBIOS|Instagram/i.test(navigator.userAgent);
-
-  $("btnSpeichern").addEventListener("click", function () {
-    if (!letzterBlob) return;
-    if (letzteWahl) melden("gespeichert", letzteWahl.farbe[0]);
-    if (istAppBrowser) {
-      $("hinweis").innerHTML = "Bitte mach einen Screenshot, hier klappt das Speichern nicht.";
-      return;
-    }
-    if (istIPhone) {
-      var datei = null;
-      try { datei = new File([letzterBlob], "funkel-orakel.png", { type: "image/png" }); } catch (e) {}
-      if (datei && navigator.canShare && navigator.canShare({ files: [datei] })) {
-        navigator.share({ files: [datei] }).then(function () {}).catch(function () {});
-        $("hinweis").innerHTML = "Im Menü auf <strong>Bild sichern</strong> tippen, dann liegt das Kärtchen in deinen Fotos.";
-        return;
-      }
-    }
-    try {
-      var url = URL.createObjectURL(letzterBlob);
-      var a = document.createElement("a");
-      a.href = url; a.download = "funkel-orakel.png";
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      $("hinweis").innerHTML = "Gespeichert. Am Handy: lange auf das Kärtchen tippen und <strong>Bild sichern</strong> wählen.";
-    } catch (e) {
-      $("hinweis").innerHTML = "Am Handy: lange auf das Kärtchen tippen und <strong>Bild sichern</strong> wählen.";
-    }
-  });
-
-  $("btnTeilen").addEventListener("click", function () {
-    if (!letzterBlob) return;
-    if (letzteWahl) melden("geteilt", letzteWahl.farbe[0]);
-    var datei = null;
-    try { datei = new File([letzterBlob], "funkel-orakel.png", { type: "image/png" }); } catch (e) {}
-    if (datei && navigator.canShare && navigator.canShare({ files: [datei] })) {
-      navigator.share({ files: [datei] }).then(function () {}).catch(function () {});
-    } else {
-      $("hinweis").innerHTML = "Teilen als Bild geht auf dem Handy. Am Rechner: <strong>Bild speichern</strong> und selbst hochladen.";
-    }
   });
 
   // ---------- Schmuckstücke in der gezogenen Farbe, live aus dem Shop ----------
@@ -1388,7 +1333,7 @@
       if (!letzteWahl || letzteWahl.farbe !== farbe || istListe()) return;
       var st = stueckeFuer(farbe[0]);
       if (!st.length) return;
-      $("schmuckTitel").textContent = "Schmuck in " + farbe[0];
+      $("schmuckTitel").textContent = "Schmuck mit " + farbe[0];
       var liste = $("stuecke");
       liste.innerHTML = "";
       st.forEach(function (p, i) {
@@ -1459,7 +1404,6 @@
   function zeigen(spruch, farbe) {
     letzteWahl = { farbe: farbe, spruch: spruch };
     malen();
-    $("hinweis").innerHTML = "&nbsp;";
     $("schmuck").hidden = true;
     $("ergebnis").hidden = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1513,6 +1457,7 @@
 
   function ansichtSetzen() {
     $("titel").textContent = istListe() ? "Deine Sprüche" : "Funkel Orakel";
+    $("titel").hidden = false;
     if (istListe()) {
       listeVorbereiten();
       listeAufbauen();
