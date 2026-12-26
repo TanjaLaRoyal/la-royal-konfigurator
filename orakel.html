@@ -838,6 +838,16 @@
       var leer = ctx.measureText(" ").width;
       var zeilen = [], akt = [], breite = 0, letzteFrage = -1, fragen = 0;
       for (var q = 0; q < woerter.length - 1; q++) if (/\?[„“"']*$/.test(woerter[q].t)) { letzteFrage = q; fragen++; }
+      // Kurze Schlusssätze bleiben zusammen (Tanja, 26.12.2026): Enden zwei oder mehr Sätze
+      // mit höchstens zwei Wörtern den Spruch („Von mir. Für mich.“) und steht davor noch
+      // ein längerer Satz, beginnen sie gemeinsam auf einer neuen Zeile.
+      var schlussStart = -1, satzAnfang = woerter.length, kurze = 0;
+      for (var e = woerter.length - 1; e >= 0; e--) {
+        if (e === 0 || /[.!?][„“"']*$/.test(woerter[e - 1].t)) {
+          if (satzAnfang - e <= 2) { kurze++; satzAnfang = e; } else break;
+        }
+      }
+      if (kurze >= 2 && satzAnfang > 0) schlussStart = satzAnfang;
       for (var i = 0; i < woerter.length; i++) {
         ctx.font = schriftArt(px, woerter[i].fett);
         var wb = ctx.measureText(woerter[i].t).width;
@@ -853,7 +863,8 @@
         // bricht direkt nach dem Fragezeichen um, damit die Schlussantwort allein steht.
         var frageEnde = /\?[„“"']*$/.test(woerter[i].t) && i + 1 < woerter.length && i === letzteFrage;
         var antwortEnde = fragen > 1 && /[.!][„“"']*$/.test(woerter[i].t) && i + 1 < woerter.length && i < letzteFrage;
-        if (vorspannEnde || frageEnde || antwortEnde) { zeilen.push({ w: akt, b: breite }); akt = []; breite = 0; }
+        var schlussBeginn = i + 1 === schlussStart;
+        if (vorspannEnde || frageEnde || antwortEnde || schlussBeginn) { zeilen.push({ w: akt, b: breite }); akt = []; breite = 0; }
       }
       if (akt.length) zeilen.push({ w: akt, b: breite });
       return { zeilen: zeilen, leer: leer };
